@@ -1,0 +1,5 @@
+TAWAenv/
+__pycache__/
+*.pyc
+.vscode/
+data/inbox/

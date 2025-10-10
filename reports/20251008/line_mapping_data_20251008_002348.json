@@ -1,0 +1,1391 @@
+{
+  "filename": "extracted_data",
+  "created_at": "2025-10-08T00:23:48.620870",
+  "pages_data": [
+    {
+      "page_number": 1,
+      "page_info": {
+        "TO": {
+          "value": "0002686523",
+          "confidence": 0.95
+        },
+        "OB": {
+          "value": "801498310",
+          "confidence": 0.97
+        },
+        "Ship To": {
+          "value": "1006-CA",
+          "confidence": 0.95
+        },
+        "Items": [
+          {
+            "Line#": {
+              "value": "1",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1310146",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "13.20",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "2",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1328390",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "60.4",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "3",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1320235",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "73.8",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "4",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1330354",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 4.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "176.36",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "5",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "3171250",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "82.8",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "6",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1320060",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "66",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "7",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1320221",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "33.20",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "8",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1316260",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "22.05",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "9",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1338850",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "40.5",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "10",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "3200034",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "CV",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": null,
+              "confidence": 0
+            }
+          },
+          {
+            "Line#": {
+              "value": "11",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1310165",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 2.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "30",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "12",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1310169",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": null,
+              "confidence": 0
+            }
+          },
+          {
+            "Line#": {
+              "value": "13",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1320360",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "61.62",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "14",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1316220",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": null,
+              "confidence": 0
+            }
+          },
+          {
+            "Line#": {
+              "value": "15",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1320470",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "30",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "16",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1330530",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "21.90",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "17",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1338160",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "28",
+              "confidence": 0.99
+            }
+          },
+          {
+            "Line#": {
+              "value": "18",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1320070",
+              "confidence": 0.98
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "23.4",
+              "confidence": 0.99
+            }
+          }
+        ],
+        "picked_overrides": [
+          {
+            "value": 13.2,
+            "confidence": 0.95
+          },
+          {
+            "value": 13.2,
+            "confidence": 0.95
+          },
+          {
+            "value": 60.4,
+            "confidence": 0.95
+          },
+          {
+            "value": 60.4,
+            "confidence": 0.95
+          },
+          {
+            "value": 73.8,
+            "confidence": 0.95
+          },
+          {
+            "value": 73.8,
+            "confidence": 0.95
+          },
+          {
+            "value": "176.3t",
+            "confidence": 0.8
+          },
+          {
+            "value": "176.3t",
+            "confidence": 0.95
+          },
+          {
+            "value": 82.8,
+            "confidence": 0.95
+          },
+          {
+            "value": 82.8,
+            "confidence": 0.95
+          },
+          {
+            "value": 66,
+            "confidence": 0.95
+          },
+          {
+            "value": 66,
+            "confidence": 0.95
+          },
+          {
+            "value": 33.2,
+            "confidence": 0.95
+          },
+          {
+            "value": 33.2,
+            "confidence": 0.95
+          },
+          {
+            "value": 2.05,
+            "confidence": 0.95
+          },
+          {
+            "value": 22.5,
+            "confidence": 0.85
+          },
+          {
+            "value": 40.5,
+            "confidence": 0.95
+          },
+          {
+            "value": 40.5,
+            "confidence": 0.9
+          }
+        ],
+        "picked_crop_paths": [
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row1_20251007_234648_866286.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row2_20251007_234650_006060.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row3_20251007_234651_176229.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row4_20251007_234652_723093.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row5_20251007_234654_472844.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row6_20251007_234655_735452.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row7_20251007_234657_030687.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row8_20251007_234658_404141.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row9_20251007_234659_766790.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row10_20251007_234701_143539.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row11_20251007_234702_464787.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row12_20251007_234703_545068.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row13_20251007_234704_630927.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row14_20251007_234705_978862.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row15_20251007_234707_122159.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row16_20251007_234708_136532.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row17_20251007_234709_329454.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page1_row18_20251007_234710_437351.png"
+        ],
+        "picked_crops_bboxes": [
+          {
+            "crop_id": "page1_row1",
+            "bbox_y": 493,
+            "bbox_y_end": 526,
+            "row_index": 0
+          },
+          {
+            "crop_id": "page1_row2",
+            "bbox_y": 499,
+            "bbox_y_end": 526,
+            "row_index": 1
+          },
+          {
+            "crop_id": "page1_row3",
+            "bbox_y": 542,
+            "bbox_y_end": 584,
+            "row_index": 2
+          },
+          {
+            "crop_id": "page1_row4",
+            "bbox_y": 555,
+            "bbox_y_end": 584,
+            "row_index": 3
+          },
+          {
+            "crop_id": "page1_row5",
+            "bbox_y": 607,
+            "bbox_y_end": 642,
+            "row_index": 4
+          },
+          {
+            "crop_id": "page1_row6",
+            "bbox_y": 620,
+            "bbox_y_end": 642,
+            "row_index": 5
+          },
+          {
+            "crop_id": "page1_row7",
+            "bbox_y": 666,
+            "bbox_y_end": 709,
+            "row_index": 6
+          },
+          {
+            "crop_id": "page1_row8",
+            "bbox_y": 679,
+            "bbox_y_end": 709,
+            "row_index": 7
+          },
+          {
+            "crop_id": "page1_row9",
+            "bbox_y": 736,
+            "bbox_y_end": 771,
+            "row_index": 8
+          },
+          {
+            "crop_id": "page1_row10",
+            "bbox_y": 742,
+            "bbox_y_end": 771,
+            "row_index": 9
+          },
+          {
+            "crop_id": "page1_row11",
+            "bbox_y": 787,
+            "bbox_y_end": 822,
+            "row_index": 10
+          },
+          {
+            "crop_id": "page1_row12",
+            "bbox_y": 800,
+            "bbox_y_end": 822,
+            "row_index": 11
+          },
+          {
+            "crop_id": "page1_row13",
+            "bbox_y": 853,
+            "bbox_y_end": 885,
+            "row_index": 12
+          },
+          {
+            "crop_id": "page1_row14",
+            "bbox_y": 859,
+            "bbox_y_end": 885,
+            "row_index": 13
+          },
+          {
+            "crop_id": "page1_row15",
+            "bbox_y": 908,
+            "bbox_y_end": 945,
+            "row_index": 14
+          },
+          {
+            "crop_id": "page1_row16",
+            "bbox_y": 921,
+            "bbox_y_end": 945,
+            "row_index": 15
+          },
+          {
+            "crop_id": "page1_row17",
+            "bbox_y": 968,
+            "bbox_y_end": 1003,
+            "row_index": 16
+          },
+          {
+            "crop_id": "page1_row18",
+            "bbox_y": 981,
+            "bbox_y_end": 1003,
+            "row_index": 17
+          }
+        ],
+        "handwritten_qty2": [
+          {
+            "value": 1,
+            "confidence": 0.7320941686630249
+          },
+          {
+            "value": 1,
+            "confidence": 0.7714266180992126
+          },
+          {
+            "value": 1,
+            "confidence": 0.9228528738021851
+          },
+          {
+            "value": 1,
+            "confidence": 0.7921811938285828
+          },
+          {
+            "value": 1,
+            "confidence": 0.9506543278694153
+          },
+          {
+            "value": 1,
+            "confidence": 0.8640549778938293
+          },
+          {
+            "value": 1,
+            "confidence": 0.9344717264175415
+          },
+          {
+            "value": 1,
+            "confidence": 0.848625659942627
+          },
+          {
+            "value": 1,
+            "confidence": 0.9530585408210754
+          },
+          {
+            "value": 1,
+            "confidence": 0.803906261920929
+          },
+          {
+            "value": 1,
+            "confidence": 0.9562057852745056
+          },
+          {
+            "value": 1,
+            "confidence": 0.9259505271911621
+          },
+          {
+            "value": 1,
+            "confidence": 0.9347143769264221
+          },
+          {
+            "value": 1,
+            "confidence": 0.8611043095588684
+          },
+          {
+            "value": 1,
+            "confidence": 0.945867121219635
+          },
+          {
+            "value": 1,
+            "confidence": 0.9632120728492737
+          },
+          {
+            "value": 1,
+            "confidence": 0.9519262313842773
+          },
+          {
+            "value": 1,
+            "confidence": 0.9628700017929077
+          }
+        ]
+      },
+      "line_mappings": [
+        {
+          "Line#": "1",
+          "Item": "1310146",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "13.20",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "13.20",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row1",
+            "Bbox_Y": 493,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row1_20251007_234648_866286.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "10",
+          "Item": "3200034",
+          "UOM": "CV",
+          "Qty_Order": 1.0,
+          "Picked": null,
+          "Picked_Confidence": 0,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": null,
+            "Confidence": 0
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row10",
+            "Bbox_Y": 742,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row10_20251007_234701_143539.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "11",
+          "Item": "1310165",
+          "UOM": "LB",
+          "Qty_Order": 2.0,
+          "Picked": "30",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "30",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row11",
+            "Bbox_Y": 787,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row11_20251007_234702_464787.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "12",
+          "Item": "1310169",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": null,
+          "Picked_Confidence": 0,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": null,
+            "Confidence": 0
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row12",
+            "Bbox_Y": 800,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row12_20251007_234703_545068.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "13",
+          "Item": "1320360",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "61.62",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "61.62",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row13",
+            "Bbox_Y": 853,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row13_20251007_234704_630927.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "14",
+          "Item": "1316220",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": null,
+          "Picked_Confidence": 0,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": null,
+            "Confidence": 0
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row14",
+            "Bbox_Y": 859,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row14_20251007_234705_978862.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "15",
+          "Item": "1320470",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "30",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "30",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row15",
+            "Bbox_Y": 908,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row15_20251007_234707_122159.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "16",
+          "Item": "1330530",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "21.90",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "21.90",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row16",
+            "Bbox_Y": 921,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row16_20251007_234708_136532.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "17",
+          "Item": "1338160",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "28",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "28",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row17",
+            "Bbox_Y": 968,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row17_20251007_234709_329454.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "18",
+          "Item": "1320070",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "23.4",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "23.4",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row18",
+            "Bbox_Y": 981,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row18_20251007_234710_437351.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "2",
+          "Item": "1328390",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "60.4",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "60.4",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row2",
+            "Bbox_Y": 499,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row2_20251007_234650_006060.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "3",
+          "Item": "1320235",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "73.8",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "73.8",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row3",
+            "Bbox_Y": 542,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row3_20251007_234651_176229.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "4",
+          "Item": "1330354",
+          "UOM": "LB",
+          "Qty_Order": 4.0,
+          "Picked": "176.36",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "176.36",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row4",
+            "Bbox_Y": 555,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row4_20251007_234652_723093.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "5",
+          "Item": "3171250",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "82.8",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "82.8",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row5",
+            "Bbox_Y": 607,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row5_20251007_234654_472844.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "6",
+          "Item": "1320060",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "66",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "66",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row6",
+            "Bbox_Y": 620,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row6_20251007_234655_735452.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "7",
+          "Item": "1320221",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "33.20",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "33.20",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row7",
+            "Bbox_Y": 666,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row7_20251007_234657_030687.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "8",
+          "Item": "1316260",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "22.05",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "22.05",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row8",
+            "Bbox_Y": 679,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row8_20251007_234658_404141.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "9",
+          "Item": "1338850",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "40.5",
+          "Picked_Confidence": 0.99,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "40.5",
+            "Confidence": 0.99
+          },
+          "Image_Info": {
+            "Crop_ID": "page1_row9",
+            "Bbox_Y": 736,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page1_row9_20251007_234659_766790.png",
+            "Image_Available": true
+          }
+        }
+      ],
+      "TO": "0002686523",
+      "OB": "801498310",
+      "Ship_To": "1006-CA"
+    },
+    {
+      "page_number": 2,
+      "page_info": {
+        "TO": {
+          "value": "0002686523",
+          "confidence": 1.0
+        },
+        "OB": {
+          "value": "801498310",
+          "confidence": 1.0
+        },
+        "Ship To": {
+          "value": "1006-CA",
+          "confidence": 1.0
+        },
+        "Items": [
+          {
+            "Line#": {
+              "value": "19",
+              "confidence": 1.0
+            },
+            "Item": {
+              "value": "1310186",
+              "confidence": 1.0
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 1.0
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 1.0
+            },
+            "Picked": {
+              "value": "30",
+              "confidence": 1.0
+            }
+          }
+        ],
+        "picked_overrides": [
+          {
+            "value": 30,
+            "confidence": 0.95
+          }
+        ],
+        "picked_crop_paths": [
+          "gemini_output\\2820_001\\picked_crop_2820_001_page2_row1_20251007_234731_805102.png"
+        ],
+        "picked_crops_bboxes": [
+          {
+            "crop_id": "page2_row1",
+            "bbox_y": 499,
+            "bbox_y_end": 530,
+            "row_index": 0
+          }
+        ],
+        "handwritten_qty2": [
+          {
+            "value": 1,
+            "confidence": 0.8704270720481873
+          }
+        ]
+      },
+      "line_mappings": [
+        {
+          "Line#": "19",
+          "Item": "1310186",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "30",
+          "Picked_Confidence": 1.0,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "30",
+            "Confidence": 1.0
+          },
+          "Image_Info": {
+            "Crop_ID": "page2_row1",
+            "Bbox_Y": 499,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page2_row1_20251007_234731_805102.png",
+            "Image_Available": true
+          }
+        }
+      ],
+      "TO": "0002686523",
+      "OB": "801498310",
+      "Ship_To": "1006-CA"
+    },
+    {
+      "page_number": 3,
+      "page_info": {
+        "TO": {
+          "value": "0002686524",
+          "confidence": 0.99
+        },
+        "OB": {
+          "value": "801498310",
+          "confidence": 0.99
+        },
+        "Ship To": {
+          "value": "1006-CA",
+          "confidence": 0.99
+        },
+        "Items": [
+          {
+            "Line#": {
+              "value": "1",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "3130583",
+              "confidence": 0.99
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "30",
+              "confidence": 0.98
+            }
+          },
+          {
+            "Line#": {
+              "value": "2",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1328460",
+              "confidence": 0.99
+            },
+            "Qty Order": {
+              "value": 1.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "22.0",
+              "confidence": 0.98
+            }
+          },
+          {
+            "Line#": {
+              "value": "3",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "3171600",
+              "confidence": 0.99
+            },
+            "Qty Order": {
+              "value": 6.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "238.40",
+              "confidence": 0.98
+            }
+          },
+          {
+            "Line#": {
+              "value": "4",
+              "confidence": 0.99
+            },
+            "Item": {
+              "value": "1328490",
+              "confidence": 0.99
+            },
+            "Qty Order": {
+              "value": 2.0,
+              "confidence": 0.99
+            },
+            "UOM": {
+              "value": "LB",
+              "confidence": 0.99
+            },
+            "Picked": {
+              "value": "75.20",
+              "confidence": 0.98
+            }
+          }
+        ],
+        "picked_overrides": [
+          {
+            "value": 30,
+            "confidence": 0.85
+          },
+          {
+            "value": 22.0,
+            "confidence": 0.9
+          },
+          {
+            "value": 238.4,
+            "confidence": 0.9
+          },
+          {
+            "value": 238.4,
+            "confidence": 0.95
+          }
+        ],
+        "picked_crop_paths": [
+          "gemini_output\\2820_001\\picked_crop_2820_001_page3_row1_20251007_234746_770932.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page3_row2_20251007_234748_102007.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page3_row3_20251007_234749_504103.png",
+          "gemini_output\\2820_001\\picked_crop_2820_001_page3_row4_20251007_234750_858435.png"
+        ],
+        "picked_crops_bboxes": [
+          {
+            "crop_id": "page3_row1",
+            "bbox_y": 501,
+            "bbox_y_end": 528,
+            "row_index": 0
+          },
+          {
+            "crop_id": "page3_row2",
+            "bbox_y": 556,
+            "bbox_y_end": 590,
+            "row_index": 1
+          },
+          {
+            "crop_id": "page3_row3",
+            "bbox_y": 612,
+            "bbox_y_end": 648,
+            "row_index": 2
+          },
+          {
+            "crop_id": "page3_row4",
+            "bbox_y": 618,
+            "bbox_y_end": 648,
+            "row_index": 3
+          }
+        ],
+        "handwritten_qty2": [
+          {
+            "value": 1,
+            "confidence": 0.8874019384384155
+          },
+          {
+            "value": 1,
+            "confidence": 0.9459298253059387
+          },
+          {
+            "value": 1,
+            "confidence": 0.893034040927887
+          },
+          {
+            "value": 1,
+            "confidence": 0.7884472012519836
+          }
+        ]
+      },
+      "line_mappings": [
+        {
+          "Line#": "1",
+          "Item": "3130583",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "30",
+          "Picked_Confidence": 0.98,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "30",
+            "Confidence": 0.98
+          },
+          "Image_Info": {
+            "Crop_ID": "page3_row1",
+            "Bbox_Y": 501,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page3_row1_20251007_234746_770932.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "2",
+          "Item": "1328460",
+          "UOM": "LB",
+          "Qty_Order": 1.0,
+          "Picked": "22.0",
+          "Picked_Confidence": 0.98,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "22.0",
+            "Confidence": 0.98
+          },
+          "Image_Info": {
+            "Crop_ID": "page3_row2",
+            "Bbox_Y": 556,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page3_row2_20251007_234748_102007.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "3",
+          "Item": "3171600",
+          "UOM": "LB",
+          "Qty_Order": 6.0,
+          "Picked": "238.40",
+          "Picked_Confidence": 0.98,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "238.40",
+            "Confidence": 0.98
+          },
+          "Image_Info": {
+            "Crop_ID": "page3_row3",
+            "Bbox_Y": 612,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page3_row3_20251007_234749_504103.png",
+            "Image_Available": true
+          }
+        },
+        {
+          "Line#": "4",
+          "Item": "1328490",
+          "UOM": "LB",
+          "Qty_Order": 2.0,
+          "Picked": "75.20",
+          "Picked_Confidence": 0.98,
+          "Handwritten_Qty": "",
+          "AI_Recognized_Numbers": {
+            "Picked_Value": "75.20",
+            "Confidence": 0.98
+          },
+          "Image_Info": {
+            "Crop_ID": "page3_row4",
+            "Bbox_Y": 618,
+            "Image_Path": "gemini_output\\2820_001\\picked_crop_2820_001_page3_row4_20251007_234750_858435.png",
+            "Image_Available": true
+          }
+        }
+      ],
+      "TO": "0002686524",
+      "OB": "801498310",
+      "Ship_To": "1006-CA"
+    }
+  ],
+  "total_pages": 3
+}

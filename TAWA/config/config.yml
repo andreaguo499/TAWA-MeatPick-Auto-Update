@@ -1,0 +1,51 @@
+env: ECQ
+warehouse_default: "SC1"
+
+# 数据输入配置
+data:
+  inbox_excel: "data/inbox/OCR for Picking New.xlsm"  # 主要输入数据源
+  inbox_csv_backup: "data/inbox/OCR_for_Picking_New.csv"  # Excel的CSV备份，用于快速调试
+
+# 运行日志配置
+logging:
+  run_log: "D:/File/AI/TAWA/logs/ecq_run_log_backup.csv"  # 运行过程日志，记录处理状态和检查点
+  status_json: "reports/ecq_sap_status.json"
+  error_log: "logs/errors.log"
+
+# 兼容性配置（保持向后兼容）
+excel:
+  input_path: "data/inbox/OCR for Picking New.xlsm"  # 我会把文件放进去
+  ls26_export_path: ""  # LS26导出文件路径，为空则跳过Phase 0
+
+# SAP交易码配置
+tcode_confirm: "LT11"  # 默认使用LT11进行TO确认
+# 注意：无LT11权限时不可替换为LT12，因为业务需要逐行确认（顾问已确认）
+# LT11: 单个TO确认，支持逐行处理
+# LT12: 批量TO确认，不支持逐行控制
+
+guards:
+  dry_run: false  # 设置为false时连接真实SAP进行实际处理
+  force_vl02n: false  # 设置为true时强制进入VL02N，跳过UOM预验证
+
+# 改进的VL02N处理选项
+run_improved_vl02n: false  # 设置为true时运行改进的VL02N处理逻辑
+
+# 路径配置
+paths:
+  logs_dir: "logs"
+  state_dir: "state"
+  reports_dir: "reports"
+
+# 邮件通知配置
+email:
+  enabled: true  # 设置为true时启用邮件通知
+  provider: "gmail"  # 邮件服务商: "outlook" 或 "gmail"
+  to_addrs: "Andrea.guo@hand-usa.com"  # 收件人邮箱（可以是列表）
+  cc_addrs: null  # 抄送邮箱（可选）
+  from_account: "Andrea.guo@hand-usa.com"  # 发件账户（用于Outlook匹配）
+  from_email: "Andrea.guo@hand-usa.com"  # 发件邮箱（用于Gmail）
+  
+  # Gmail配置
+  gmail:
+    credentials_file: "D:/File/AI/TAWA/credentials.json"  # Google OAuth2 credentials.json路径
+    token_file: "D:/File/AI/TAWA/token.pickle"  # OAuth2 token存储路径（自动生成）

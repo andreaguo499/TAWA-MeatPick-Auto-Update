@@ -1,0 +1,20 @@
+columns:
+  article: Article
+  delivery: OB
+  diff_col: Dif
+  order_qty: Ordered
+  picked_qty: Picked
+  posnr_hint: Item
+  site: Ship To
+  status_col: L
+  to_item: TO item
+  to_number: TO
+  uom: UOM
+log_columns:
+  article: article
+  delivery: delivery
+  order_qty: order
+  picked_qty: picked
+  posnr_hint: posnr_hint
+  to_item: item
+  to_number: to

@@ -1,0 +1,82 @@
+[
+  {
+    "TO": {
+      "value": "0002723799",
+      "confidence": 1.0
+    },
+    "OB": {
+      "value": "801604023",
+      "confidence": 1.0
+    },
+    "Ship To": {
+      "value": "1003-CA",
+      "confidence": 1.0
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "1",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1320235",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 0.1,
+          "confidence": 0.9
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "224.50",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "2",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1320235",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 2.9,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "224.50",
+          "confidence": 1.0
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": null,
+        "confidence": 0.2
+      },
+      {
+        "value": null,
+        "confidence": 0.2
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 1,
+        "confidence": 0.9998871088027954
+      },
+      {
+        "value": 1,
+        "confidence": 0.9611762166023254
+      }
+    ]
+  }
+]

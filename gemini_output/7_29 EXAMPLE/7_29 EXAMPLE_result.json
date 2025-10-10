@@ -1,0 +1,4073 @@
+[
+  {
+    "TO": {
+      "value": "0002707497",
+      "confidence": 0.99
+    },
+    "OB": {
+      "value": "801554454",
+      "confidence": 0.99
+    },
+    "Ship To": {
+      "value": "1016-CA",
+      "confidence": 0.99
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "1",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3171341",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 5.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "150.20",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "2",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3106091",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 5.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "199.45",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "3",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1320360",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "60.32",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "4",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3300012",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "1",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "5",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3171750",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "73.2",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "6",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1320224",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "31.34",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "7",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1320221",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "53.10",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "8",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1320620",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 10.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "308.43",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "9",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1330369",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "40.0",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "10",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1310330",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "60.0",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "11",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3200033",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "1",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "12",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3330412",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "2",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "13",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3200034",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "1",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "14",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1310180",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "30.0",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "15",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3171880",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "31.7",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "16",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3230204",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "30.0",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "17",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3200032",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "1",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "18",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3330071",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "1",
+          "confidence": 0.99
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": 150.21,
+        "confidence": 0.95
+      },
+      {
+        "value": 19.45,
+        "confidence": 0.9
+      },
+      {
+        "value": 60.32,
+        "confidence": 0.9
+      },
+      {
+        "value": 1,
+        "confidence": 0.95
+      },
+      {
+        "value": 73.2,
+        "confidence": 0.95
+      },
+      {
+        "value": 31.34,
+        "confidence": 0.95
+      },
+      {
+        "value": 310,
+        "confidence": 0.9
+      },
+      {
+        "value": 308.43,
+        "confidence": 0.95
+      },
+      {
+        "value": 0.0,
+        "confidence": 0.9
+      },
+      {
+        "value": 60.0,
+        "confidence": 0.95
+      },
+      {
+        "value": null,
+        "confidence": 0.9,
+        "interpretation": "vertical bar"
+      },
+      {
+        "value": 2,
+        "confidence": 0.95
+      },
+      {
+        "value": "VERTICAL_BAR",
+        "confidence": 0.9
+      },
+      {
+        "value": 36.0,
+        "confidence": 0.8
+      },
+      {
+        "value": 317,
+        "confidence": 0.95
+      },
+      {
+        "value": null,
+        "confidence": 0.8
+      },
+      {
+        "value": 1,
+        "confidence": 0.95
+      },
+      {
+        "value": 1,
+        "confidence": 0.95
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 3,
+        "confidence": 0.7581191658973694
+      },
+      {
+        "value": 1,
+        "confidence": 0.7578963041305542
+      },
+      {
+        "value": 2,
+        "confidence": 0.9851617813110352
+      },
+      {
+        "value": 1,
+        "confidence": 0.9203980565071106
+      },
+      {
+        "value": 2,
+        "confidence": 0.7212931513786316
+      },
+      {
+        "value": 2,
+        "confidence": 0.7854613065719604
+      },
+      {
+        "value": 2,
+        "confidence": 0.8353150486946106
+      },
+      {
+        "value": 3,
+        "confidence": 0.4547922611236572
+      },
+      {
+        "value": 2,
+        "confidence": 0.9811747074127197
+      },
+      {
+        "value": 1,
+        "confidence": 0.9986995458602905
+      },
+      {
+        "value": 1,
+        "confidence": 0.9955663084983826
+      },
+      {
+        "value": 1,
+        "confidence": 0.9817523956298828
+      },
+      {
+        "value": 1,
+        "confidence": 0.9988303780555725
+      },
+      {
+        "value": 1,
+        "confidence": 0.9953286647796631
+      },
+      {
+        "value": 1,
+        "confidence": 0.9876607656478882
+      },
+      {
+        "value": 1,
+        "confidence": 0.9992916584014893
+      },
+      {
+        "value": 1,
+        "confidence": 0.9896515011787415
+      },
+      {
+        "value": 1,
+        "confidence": 0.95880126953125
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707497",
+      "confidence": 1.0
+    },
+    "OB": {
+      "value": "801554454",
+      "confidence": 1.0
+    },
+    "Ship To": {
+      "value": "1016-CA",
+      "confidence": 1.0
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "19",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3132856",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "0",
+          "confidence": 0.7
+        }
+      },
+      {
+        "Line#": {
+          "value": "20",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1316220",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "22.05",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "21",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1320470",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "30.0",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "22",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1504222",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "0",
+          "confidence": 0.7
+        }
+      },
+      {
+        "Line#": {
+          "value": "23",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1338160",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 0.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "24",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3273380",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "0",
+          "confidence": 0.7
+        }
+      },
+      {
+        "Line#": {
+          "value": "25",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1310350",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "44.1",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "26",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3330070",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "0",
+          "confidence": 0.7
+        }
+      },
+      {
+        "Line#": {
+          "value": "27",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1338500",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "64.12",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "28",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3130157",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "48.68",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "29",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3330067",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "0",
+          "confidence": 0.7
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": 2,
+        "confidence": 0.95
+      },
+      {
+        "value": 22.05,
+        "confidence": 0.95
+      },
+      {
+        "value": 30.0,
+        "confidence": 0.95
+      },
+      {
+        "value": 2,
+        "confidence": 0.95
+      },
+      {
+        "value": null,
+        "confidence": 0.2
+      },
+      {
+        "value": 1,
+        "confidence": 0.95
+      },
+      {
+        "value": null,
+        "confidence": 0.6
+      },
+      {
+        "value": null,
+        "confidence": 0.0
+      },
+      {
+        "value": 64.12,
+        "confidence": 0.95
+      },
+      {
+        "value": 48.8,
+        "confidence": 0.95
+      },
+      {
+        "value": 1,
+        "confidence": 0.95
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 1,
+        "confidence": 0.9543097615242004
+      },
+      {
+        "value": 1,
+        "confidence": 0.9995939135551453
+      },
+      {
+        "value": 1,
+        "confidence": 0.997087299823761
+      },
+      {
+        "value": 2,
+        "confidence": 0.9808974862098694
+      },
+      {
+        "value": 1,
+        "confidence": 0.80563884973526
+      },
+      {
+        "value": 1,
+        "confidence": 0.9990921020507812
+      },
+      {
+        "value": 1,
+        "confidence": 0.9996817111968994
+      },
+      {
+        "value": 1,
+        "confidence": 0.9991699457168579
+      },
+      {
+        "value": 1,
+        "confidence": 0.9550392031669617
+      },
+      {
+        "value": 1,
+        "confidence": 0.9999414682388306
+      },
+      {
+        "value": 1,
+        "confidence": 0.9999669790267944
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707498",
+      "confidence": 1.0
+    },
+    "OB": {
+      "value": "801554454",
+      "confidence": 1.0
+    },
+    "Ship To": {
+      "value": "1016-CA",
+      "confidence": 1.0
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "1",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1320070",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "77.7",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "2",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3171600",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 10.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "398.70",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "3",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3330466",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "0",
+          "confidence": 1.0
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": 77.7,
+        "confidence": 0.95
+      },
+      {
+        "value": 398.7,
+        "confidence": 0.95
+      },
+      {
+        "value": 1,
+        "confidence": 0.95
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 2,
+        "confidence": 0.9920907020568848
+      },
+      {
+        "value": 1,
+        "confidence": 0.8113616704940796
+      },
+      {
+        "value": 2,
+        "confidence": 0.993630588054657
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707492",
+      "confidence": 1
+    },
+    "OB": {
+      "value": "801554451",
+      "confidence": 1
+    },
+    "Ship To": {
+      "value": "1012-CA",
+      "confidence": 1
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "1",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3171342",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 3,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "47.40",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "2",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3171740",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 0
+        }
+      },
+      {
+        "Line#": {
+          "value": "3",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3106091",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 4,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "144.40",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "4",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1318120",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 5,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "156.30",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "5",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1320360",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "60.92",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "6",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1310183",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "30",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "7",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3300012",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "1",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "8",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3171750",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "67.6",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "9",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1320060",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "74.1",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "10",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1320221",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 3,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "74.80",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "11",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1320267",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 3,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 0
+        }
+      },
+      {
+        "Line#": {
+          "value": "12",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1330369",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "40",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "13",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1338850",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "31.13",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "14",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3171344",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 5,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "189.40",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "15",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3230204",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "30",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "16",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3132856",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "2",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "17",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1310169",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "62",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "18",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1338190",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "27.40",
+          "confidence": 1
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": 47.4,
+        "confidence": 0.95
+      },
+      {
+        "value": null,
+        "confidence": 0.7
+      },
+      {
+        "value": 144.4,
+        "confidence": 0.95
+      },
+      {
+        "value": 156.3,
+        "confidence": 0.95
+      },
+      {
+        "value": 60.77,
+        "confidence": 0.95
+      },
+      {
+        "value": 20,
+        "confidence": 0.7
+      },
+      {
+        "value": null,
+        "confidence": 0.8
+      },
+      {
+        "value": 67.6,
+        "confidence": 0.85
+      },
+      {
+        "value": 74.1,
+        "confidence": 0.95
+      },
+      {
+        "value": 71.5,
+        "confidence": 0.8
+      },
+      {
+        "value": null,
+        "confidence": 0.2
+      },
+      {
+        "value": 40,
+        "confidence": 0.9
+      },
+      {
+        "value": 31.5,
+        "confidence": 0.7
+      },
+      {
+        "value": 89.4,
+        "confidence": 0.8
+      },
+      {
+        "value": 30,
+        "confidence": 0.95
+      },
+      {
+        "value": 2,
+        "confidence": 0.95
+      },
+      {
+        "value": 62,
+        "confidence": 0.95
+      },
+      {
+        "value": 27.4,
+        "confidence": 0.95
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 1,
+        "confidence": 0.8873313665390015
+      },
+      {
+        "value": 1,
+        "confidence": 0.9497326016426086
+      },
+      {
+        "value": 1,
+        "confidence": 0.8752337694168091
+      },
+      {
+        "value": 2,
+        "confidence": 0.6081223487854004
+      },
+      {
+        "value": 2,
+        "confidence": 0.4411502182483673
+      },
+      {
+        "value": 2,
+        "confidence": 0.8770635724067688
+      },
+      {
+        "value": 2,
+        "confidence": 0.6631116271018982
+      },
+      {
+        "value": 2,
+        "confidence": 0.5293849110603333
+      },
+      {
+        "value": 1,
+        "confidence": 0.49428579211235046
+      },
+      {
+        "value": 1,
+        "confidence": 0.7343035936355591
+      },
+      {
+        "value": 1,
+        "confidence": 0.8108115792274475
+      },
+      {
+        "value": 2,
+        "confidence": 0.6904114484786987
+      },
+      {
+        "value": 1,
+        "confidence": 0.6768835186958313
+      },
+      {
+        "value": 2,
+        "confidence": 0.7816039323806763
+      },
+      {
+        "value": 2,
+        "confidence": 0.5362399220466614
+      },
+      {
+        "value": 2,
+        "confidence": 0.8204320073127747
+      },
+      {
+        "value": 1,
+        "confidence": 0.5681113004684448
+      },
+      {
+        "value": 2,
+        "confidence": 0.5151299238204956
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707492",
+      "confidence": 1
+    },
+    "OB": {
+      "value": "801554451",
+      "confidence": 1
+    },
+    "Ship To": {
+      "value": "1012-CA",
+      "confidence": 1
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "19",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1338510",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "36.96",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "20",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1320470",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "30",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "21",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1328480",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "30",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "22",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1310163",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "22.05",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "23",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3273380",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "2",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "24",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1310350",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "22.05",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "25",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1338500",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "31.89",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "26",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1338560",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "30.76",
+          "confidence": 1
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": 36.96,
+        "confidence": 0.95
+      },
+      {
+        "value": 30,
+        "confidence": 0.95
+      },
+      {
+        "value": 30,
+        "confidence": 0.95
+      },
+      {
+        "value": 22.05,
+        "confidence": 0.95
+      },
+      {
+        "value": 2,
+        "confidence": 0.95
+      },
+      {
+        "value": 22.05,
+        "confidence": 0.95
+      },
+      {
+        "value": 31.87,
+        "confidence": 0.95
+      },
+      {
+        "value": 30.76,
+        "confidence": 0.95
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 1,
+        "confidence": 0.7533913850784302
+      },
+      {
+        "value": 2,
+        "confidence": 0.6044084429740906
+      },
+      {
+        "value": 2,
+        "confidence": 0.8757926225662231
+      },
+      {
+        "value": 1,
+        "confidence": 0.39365464448928833
+      },
+      {
+        "value": 1,
+        "confidence": 0.5457012057304382
+      },
+      {
+        "value": 2,
+        "confidence": 0.9170417189598083
+      },
+      {
+        "value": 2,
+        "confidence": 0.47171586751937866
+      },
+      {
+        "value": 2,
+        "confidence": 0.6631014943122864
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707493",
+      "confidence": 1.0
+    },
+    "OB": {
+      "value": "801554451",
+      "confidence": 1.0
+    },
+    "Ship To": {
+      "value": "1012-CA",
+      "confidence": 1.0
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "1",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1320070",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "78.8",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "2",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1330056",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 3.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "120",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "3",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3130583",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "60",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "4",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1328460",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "44",
+          "confidence": 1.0
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": 78.8,
+        "confidence": 0.95
+      },
+      {
+        "value": 20,
+        "confidence": 0.8
+      },
+      {
+        "value": 60,
+        "confidence": 0.95
+      },
+      {
+        "value": null,
+        "confidence": 0.5
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 1,
+        "confidence": 0.5567207336425781
+      },
+      {
+        "value": 2,
+        "confidence": 0.8304154872894287
+      },
+      {
+        "value": 2,
+        "confidence": 0.7594472169876099
+      },
+      {
+        "value": 2,
+        "confidence": 0.7912880778312683
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707518",
+      "confidence": 1.0
+    },
+    "OB": {
+      "value": "801554467",
+      "confidence": 1.0
+    },
+    "Ship To": {
+      "value": "1053-AZ",
+      "confidence": 1.0
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "1",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1310146",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 4.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "55.74",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "2",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1328390",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "64.1",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "3",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3171740",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 4.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "4",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3106091",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 6.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "221.70",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "5",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1318120",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 6.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "188.15",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "6",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1310183",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 6.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "180",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "7",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "2320100",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "55.7",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "8",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1318071",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "9",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1320060",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "78.9",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "10",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1320224",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "27.99",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "11",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1320221",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 12.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "385.75",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "12",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1320090",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 4.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "255.55",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "13",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1320620",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 10.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "301.53",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "14",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1320267",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 12.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "15",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1310186",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "30",
+          "confidence": 1.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "16",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3330412",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 0.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "17",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3132856",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 3.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 0.0
+        }
+      },
+      {
+        "Line#": {
+          "value": "18",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "1310165",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "30",
+          "confidence": 1.0
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": 55.74,
+        "confidence": 0.95
+      },
+      {
+        "value": 64.1,
+        "confidence": 0.95
+      },
+      {
+        "value": null,
+        "confidence": 0.2
+      },
+      {
+        "value": 1.7,
+        "confidence": 0.95
+      },
+      {
+        "value": 188.15,
+        "confidence": 0.95
+      },
+      {
+        "value": 180,
+        "confidence": 0.95
+      },
+      {
+        "value": 55.7,
+        "confidence": 0.95
+      },
+      {
+        "value": 0,
+        "confidence": 0.8
+      },
+      {
+        "value": 78.7,
+        "confidence": 0.95
+      },
+      {
+        "value": 27.99,
+        "confidence": 0.95
+      },
+      {
+        "value": 385.75,
+        "confidence": 0.95
+      },
+      {
+        "value": 255.55,
+        "confidence": 0.95
+      },
+      {
+        "value": 301.53,
+        "confidence": 0.95
+      },
+      {
+        "value": null,
+        "confidence": 0.9
+      },
+      {
+        "value": 30,
+        "confidence": 0.95
+      },
+      {
+        "value": 2,
+        "confidence": 0.9
+      },
+      {
+        "value": "/",
+        "confidence": 0.9
+      },
+      {
+        "value": 30,
+        "confidence": 0.95
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 2,
+        "confidence": 0.8965184092521667
+      },
+      {
+        "value": 2,
+        "confidence": 0.9920843839645386
+      },
+      {
+        "value": 3,
+        "confidence": 0.48465704917907715
+      },
+      {
+        "value": 2,
+        "confidence": 0.9996312856674194
+      },
+      {
+        "value": 2,
+        "confidence": 0.9992395639419556
+      },
+      {
+        "value": 2,
+        "confidence": 0.9949144124984741
+      },
+      {
+        "value": 2,
+        "confidence": 0.6748107671737671
+      },
+      {
+        "value": 3,
+        "confidence": 0.43835344910621643
+      },
+      {
+        "value": 2,
+        "confidence": 0.9837847948074341
+      },
+      {
+        "value": 2,
+        "confidence": 0.8533779382705688
+      },
+      {
+        "value": 2,
+        "confidence": 0.9120514988899231
+      },
+      {
+        "value": 2,
+        "confidence": 0.9916171431541443
+      },
+      {
+        "value": 2,
+        "confidence": 0.9655863642692566
+      },
+      {
+        "value": 1,
+        "confidence": 0.9895700216293335
+      },
+      {
+        "value": 2,
+        "confidence": 0.9483342170715332
+      },
+      {
+        "value": 2,
+        "confidence": 0.9935590624809265
+      },
+      {
+        "value": 2,
+        "confidence": 0.9841548204421997
+      },
+      {
+        "value": 3,
+        "confidence": 0.9026396870613098
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707518",
+      "confidence": 1
+    },
+    "OB": {
+      "value": "801554467",
+      "confidence": 1
+    },
+    "Ship To": {
+      "value": "1053-AZ",
+      "confidence": 1
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "19",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1338190",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "67.45",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "20",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1338510",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "36.29",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "21",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1320470",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "30",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "22",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1328480",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "30",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "23",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1504222",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 3.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "3",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "24",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1330530",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "23.75",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "25",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1338160",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 4.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 0
+        }
+      },
+      {
+        "Line#": {
+          "value": "26",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1310163",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 4.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "38.20",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "27",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3273380",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 10.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "10",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "28",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3130598",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "22.04",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "29",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1310680",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "30.63",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "30",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3330910",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "2",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "31",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1338680",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "15.62",
+          "confidence": 1
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": 67.45,
+        "confidence": 0.95
+      },
+      {
+        "value": null,
+        "confidence": 0.8
+      },
+      {
+        "value": 30,
+        "confidence": 0.95
+      },
+      {
+        "value": 30,
+        "confidence": 0.95
+      },
+      {
+        "value": 3,
+        "confidence": 0.95
+      },
+      {
+        "value": 23.75,
+        "confidence": 0.95
+      },
+      {
+        "value": 0,
+        "confidence": 0.8
+      },
+      {
+        "value": 38.2,
+        "confidence": 0.8
+      },
+      {
+        "value": 10,
+        "confidence": 0.95
+      },
+      {
+        "value": 22.04,
+        "confidence": 0.95
+      },
+      {
+        "value": 30.63,
+        "confidence": 0.95
+      },
+      {
+        "value": 2,
+        "confidence": 0.9
+      },
+      {
+        "value": 15.62,
+        "confidence": 0.95
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 2,
+        "confidence": 0.998443067073822
+      },
+      {
+        "value": 2,
+        "confidence": 0.9593797922134399
+      },
+      {
+        "value": 2,
+        "confidence": 0.9960318207740784
+      },
+      {
+        "value": 2,
+        "confidence": 0.9955008625984192
+      },
+      {
+        "value": 2,
+        "confidence": 0.9957699179649353
+      },
+      {
+        "value": 2,
+        "confidence": 0.6394780278205872
+      },
+      {
+        "value": 1,
+        "confidence": 0.9436037540435791
+      },
+      {
+        "value": 2,
+        "confidence": 0.9993293285369873
+      },
+      {
+        "value": 2,
+        "confidence": 0.9944138526916504
+      },
+      {
+        "value": 2,
+        "confidence": 0.9968045949935913
+      },
+      {
+        "value": 2,
+        "confidence": 0.9963162541389465
+      },
+      {
+        "value": 2,
+        "confidence": 0.9827919602394104
+      },
+      {
+        "value": 2,
+        "confidence": 0.9988561868667603
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707519",
+      "confidence": 1
+    },
+    "OB": {
+      "value": "801554467",
+      "confidence": 1
+    },
+    "Ship To": {
+      "value": "1053-AZ",
+      "confidence": 1
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "1",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3330473",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "0",
+          "confidence": 0.95
+        }
+      },
+      {
+        "Line#": {
+          "value": "2",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "1330056",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "40",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "3",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3130583",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "60",
+          "confidence": 1
+        }
+      },
+      {
+        "Line#": {
+          "value": "4",
+          "confidence": 1
+        },
+        "Item": {
+          "value": "3130395",
+          "confidence": 1
+        },
+        "Qty Order": {
+          "value": 10.0,
+          "confidence": 1
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1
+        },
+        "Picked": {
+          "value": "408.10",
+          "confidence": 1
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": 2,
+        "confidence": 0.95
+      },
+      {
+        "value": 90,
+        "confidence": 0.95
+      },
+      {
+        "value": 60,
+        "confidence": 0.95
+      },
+      {
+        "value": 408.1,
+        "confidence": 0.9
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 2,
+        "confidence": 0.7712811231613159
+      },
+      {
+        "value": 1,
+        "confidence": 0.9685453176498413
+      },
+      {
+        "value": 1,
+        "confidence": 0.9920312166213989
+      },
+      {
+        "value": 2,
+        "confidence": 0.988820493221283
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707494",
+      "confidence": 0.99
+    },
+    "OB": {
+      "value": "801554452",
+      "confidence": 0.99
+    },
+    "Ship To": {
+      "value": "1013-CA",
+      "confidence": 0.99
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "1",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "3171740",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 3.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 0
+        }
+      },
+      {
+        "Line#": {
+          "value": "2",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "3106091",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 4.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "159.85",
+          "confidence": 0.95
+        }
+      },
+      {
+        "Line#": {
+          "value": "3",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "1330354",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 6.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "240.0",
+          "confidence": 0.95
+        }
+      },
+      {
+        "Line#": {
+          "value": "4",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "1320360",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "120.44",
+          "confidence": 0.95
+        }
+      },
+      {
+        "Line#": {
+          "value": "5",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "1320060",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "76.9",
+          "confidence": 0.95
+        }
+      },
+      {
+        "Line#": {
+          "value": "6",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "1320090",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "122,70",
+          "confidence": 0.95
+        }
+      },
+      {
+        "Line#": {
+          "value": "7",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "1320620",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 6.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "185,80",
+          "confidence": 0.95
+        }
+      },
+      {
+        "Line#": {
+          "value": "8",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "1338850",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "78.71",
+          "confidence": 0.95
+        }
+      },
+      {
+        "Line#": {
+          "value": "9",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "1338160",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 3.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 0
+        }
+      },
+      {
+        "Line#": {
+          "value": "10",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "1310422",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "66.14",
+          "confidence": 0.95
+        }
+      },
+      {
+        "Line#": {
+          "value": "11",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "1338500",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "63.08",
+          "confidence": 0.95
+        }
+      },
+      {
+        "Line#": {
+          "value": "12",
+          "confidence": 0.95
+        },
+        "Item": {
+          "value": "3210600",
+          "confidence": 0.95
+        },
+        "Qty Order": {
+          "value": 2.0,
+          "confidence": 0.95
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "14.0",
+          "confidence": 0.95
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": null,
+        "confidence": 0.2
+      },
+      {
+        "value": 59.8,
+        "confidence": 0.8
+      },
+      {
+        "value": 10,
+        "confidence": 0.9
+      },
+      {
+        "value": 120.4,
+        "confidence": 0.9
+      },
+      {
+        "value": 76.9,
+        "confidence": 0.95
+      },
+      {
+        "value": 122.7,
+        "confidence": 0.95
+      },
+      {
+        "value": 185,
+        "confidence": 0.9
+      },
+      {
+        "value": 8.71,
+        "confidence": 0.95
+      },
+      {
+        "value": null,
+        "confidence": 0.1
+      },
+      {
+        "value": 66.14,
+        "confidence": 0.95
+      },
+      {
+        "value": null,
+        "confidence": 0.2
+      },
+      {
+        "value": 14.0,
+        "confidence": 0.95
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 1,
+        "confidence": 0.46055617928504944
+      },
+      {
+        "value": 1,
+        "confidence": 0.6470620632171631
+      },
+      {
+        "value": 1,
+        "confidence": 0.8500353693962097
+      },
+      {
+        "value": 1,
+        "confidence": 0.8426373600959778
+      },
+      {
+        "value": 1,
+        "confidence": 0.8592067360877991
+      },
+      {
+        "value": 1,
+        "confidence": 0.6224093437194824
+      },
+      {
+        "value": 1,
+        "confidence": 0.9047355055809021
+      },
+      {
+        "value": 1,
+        "confidence": 0.8325899243354797
+      },
+      {
+        "value": 1,
+        "confidence": 0.469694048166275
+      },
+      {
+        "value": 1,
+        "confidence": 0.8841751217842102
+      },
+      {
+        "value": 1,
+        "confidence": 0.8382065892219543
+      },
+      {
+        "value": 1,
+        "confidence": 0.8689616322517395
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707495",
+      "confidence": 1.0
+    },
+    "OB": {
+      "value": "801554452",
+      "confidence": 1.0
+    },
+    "Ship To": {
+      "value": "1013-CA",
+      "confidence": 1.0
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "1",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3171600",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 10.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "377.17",
+          "confidence": 0.95
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": null,
+        "confidence": 0.2
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 1,
+        "confidence": 0.6989327669143677
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707506",
+      "confidence": 0.99
+    },
+    "OB": {
+      "value": "801554461",
+      "confidence": 0.99
+    },
+    "Ship To": {
+      "value": "1301-CA",
+      "confidence": 0.99
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "1",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3171341",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 5.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "185.40",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "2",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3106091",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 5.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "189.40",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "3",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1320060",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "76.1",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "4",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1320620",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 5.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "151.04",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "5",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1320267",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 5.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 0
+        }
+      },
+      {
+        "Line#": {
+          "value": "6",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1310150",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "40",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "7",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1316260",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "22.05",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "8",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1310165",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "15",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "9",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1320470",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "30",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "10",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1328480",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "30",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "11",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1330530",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 3.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "57.75",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "12",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1338160",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 10.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": null,
+          "confidence": 0
+        }
+      },
+      {
+        "Line#": {
+          "value": "13",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "1310340",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "60",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "14",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3230029",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 1.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "CV",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "1",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "15",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3230770",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 5.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "82.50",
+          "confidence": 0.99
+        }
+      },
+      {
+        "Line#": {
+          "value": "16",
+          "confidence": 0.99
+        },
+        "Item": {
+          "value": "3130572",
+          "confidence": 0.99
+        },
+        "Qty Order": {
+          "value": 5.0,
+          "confidence": 0.99
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 0.99
+        },
+        "Picked": {
+          "value": "77.10",
+          "confidence": 0.99
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": 55.4,
+        "confidence": 0.95
+      },
+      {
+        "value": 189.4,
+        "confidence": 0.95
+      },
+      {
+        "value": 76.1,
+        "confidence": 0.9
+      },
+      {
+        "value": 51.04,
+        "confidence": 0.95
+      },
+      {
+        "value": "0",
+        "confidence": 0.8
+      },
+      {
+        "value": 10,
+        "confidence": 0.9
+      },
+      {
+        "value": 22.05,
+        "confidence": 0.95
+      },
+      {
+        "value": 15,
+        "confidence": 0.95
+      },
+      {
+        "value": 30,
+        "confidence": 0.95
+      },
+      {
+        "value": 30,
+        "confidence": 0.95
+      },
+      {
+        "value": 57.75,
+        "confidence": 0.95
+      },
+      {
+        "value": 0,
+        "confidence": 0.95
+      },
+      {
+        "value": 60,
+        "confidence": 0.95
+      },
+      {
+        "value": 1,
+        "confidence": 0.9
+      },
+      {
+        "value": 82.5,
+        "confidence": 0.95
+      },
+      {
+        "value": 77.1,
+        "confidence": 0.95
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 1,
+        "confidence": 0.9142210483551025
+      },
+      {
+        "value": 1,
+        "confidence": 0.9849729537963867
+      },
+      {
+        "value": 1,
+        "confidence": 0.995465874671936
+      },
+      {
+        "value": 1,
+        "confidence": 0.9993271827697754
+      },
+      {
+        "value": 1,
+        "confidence": 0.9997174143791199
+      },
+      {
+        "value": 1,
+        "confidence": 0.9961786270141602
+      },
+      {
+        "value": 1,
+        "confidence": 0.9996330738067627
+      },
+      {
+        "value": 1,
+        "confidence": 0.9956862926483154
+      },
+      {
+        "value": 1,
+        "confidence": 0.9998829364776611
+      },
+      {
+        "value": 1,
+        "confidence": 0.9997238516807556
+      },
+      {
+        "value": 1,
+        "confidence": 0.9990354776382446
+      },
+      {
+        "value": 1,
+        "confidence": 0.9980925917625427
+      },
+      {
+        "value": 1,
+        "confidence": 0.9774155020713806
+      },
+      {
+        "value": 1,
+        "confidence": 0.9993997812271118
+      },
+      {
+        "value": 1,
+        "confidence": 0.995169460773468
+      },
+      {
+        "value": 1,
+        "confidence": 0.9974279999732971
+      }
+    ]
+  },
+  {
+    "TO": {
+      "value": "0002707507",
+      "confidence": 1.0
+    },
+    "OB": {
+      "value": "801554461",
+      "confidence": 1.0
+    },
+    "Ship To": {
+      "value": "1301-CA",
+      "confidence": 1.0
+    },
+    "Items": [
+      {
+        "Line#": {
+          "value": "1",
+          "confidence": 1.0
+        },
+        "Item": {
+          "value": "3171600",
+          "confidence": 1.0
+        },
+        "Qty Order": {
+          "value": 10.0,
+          "confidence": 1.0
+        },
+        "UOM": {
+          "value": "LB",
+          "confidence": 1.0
+        },
+        "Picked": {
+          "value": "383.36",
+          "confidence": 0.9
+        }
+      }
+    ],
+    "picked_overrides": [
+      {
+        "value": 383.36,
+        "confidence": 0.95
+      }
+    ],
+    "handwritten_qty2": [
+      {
+        "value": 2,
+        "confidence": 0.8432039618492126
+      }
+    ]
+  }
+]
