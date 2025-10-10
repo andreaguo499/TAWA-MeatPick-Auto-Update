@@ -8,3 +8,8 @@ __pycache__/
 *.pyc
 .vscode/
 data/inbox/
+TAWAenv/
+__pycache__/
+*.pyc
+.vscode/
+data/inbox/
