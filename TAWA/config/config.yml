@@ -39,13 +39,14 @@ paths:
 # 邮件通知配置
 email:
   enabled: true  # 设置为true时启用邮件通知
-  provider: "gmail"  # 邮件服务商: "outlook" 或 "gmail"
-  to_addrs: "Andrea.guo@hand-usa.com"  # 收件人邮箱（可以是列表）
+  provider: "gmail"  # 邮件服务提供商: "gmail" 或 "outlook"
+  to_addrs: "andrea.guo@hand-usa.com"  # 收件人邮箱（可以是列表）
   cc_addrs: null  # 抄送邮箱（可选）
-  from_account: "Andrea.guo@hand-usa.com"  # 发件账户（用于Outlook匹配）
-  from_email: "Andrea.guo@hand-usa.com"  # 发件邮箱（用于Gmail）
+  from_addr: "tawaai99@gmail.com"  # 发件人地址（Gmail时可选，Outlook时用于账户匹配）
   
-  # Gmail配置
-  gmail:
-    credentials_file: "D:/File/AI/TAWA/credentials.json"  # Google OAuth2 credentials.json路径
-    token_file: "D:/File/AI/TAWA/token.pickle"  # OAuth2 token存储路径（自动生成）
+  # Gmail OAuth2 配置
+  gmail_credentials: "credentials.json"  # OAuth2客户端凭证文件路径
+  gmail_token: "token.json"  # OAuth2令牌文件路径（首次认证后自动生成）
+  
+  # Outlook配置（如果使用outlook作为provider）
+  # from_account: "tawaai99@gmail.com"  # Outlook账户匹配

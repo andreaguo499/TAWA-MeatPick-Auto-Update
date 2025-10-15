@@ -128,7 +128,7 @@ def send_email(
     return True
 
 
-def generate_processing_summary_report(summary: Dict[str, Any], config: Dict[str, Any], output_dir: str = "reports") -> Optional[str]:
+def generate_processing_summary_report(summary: Dict[str, Any], config: Dict[str, Any], output_dir: str = "reports", input_file_path: str = None) -> Optional[str]:
     """
     Generate processing summary report Excel file
     
@@ -190,6 +190,32 @@ def generate_processing_summary_report(summary: Dict[str, Any], config: Dict[str
         
         df_loops = pd.DataFrame(loop_details) if loop_details else pd.DataFrame()
         
+        # Read input CSV file if provided
+        df_input = None
+        if input_file_path:
+            input_path = Path(input_file_path)
+            # Try to find CSV version if Excel file is specified
+            if input_path.suffix in ['.xlsx', '.xlsm', '.xls']:
+                # Look for CSV in the same directory first
+                csv_path = input_path.parent / "OCR_for_Picking_New.csv"
+                if csv_path.exists():
+                    input_path = csv_path
+                else:
+                    # If not found, try the main inbox directory
+                    csv_path = Path("data/inbox/OCR_for_Picking_New.csv")
+                    if csv_path.exists():
+                        input_path = csv_path
+                        print(f"[REPORT] Using fallback CSV path: {input_path}")
+            
+            if input_path.exists():
+                try:
+                    df_input = pd.read_csv(input_path)
+                    print(f"[REPORT] Loaded input data from: {input_path}")
+                except Exception as e:
+                    print(f"[WARNING] Failed to read input file {input_path}: {e}")
+            else:
+                print(f"[WARNING] Input file not found: {input_path}")
+        
         # Create Excel file with formatting
         with pd.ExcelWriter(report_file, engine='openpyxl') as writer:
             # Write summary sheet
@@ -198,6 +224,11 @@ def generate_processing_summary_report(summary: Dict[str, Any], config: Dict[str
             # Write loop details sheet if available
             if not df_loops.empty:
                 df_loops.to_excel(writer, sheet_name='Loop Details', index=False)
+            
+            # Write input data sheet if available
+            if df_input is not None and not df_input.empty:
+                df_input.to_excel(writer, sheet_name='Input_Data', index=False)
+                print(f"[REPORT] Added Input_Data sheet with {len(df_input)} rows")
         
         print(f"[REPORT] Processing summary report generated: {report_file}")
         return str(report_file)
@@ -222,7 +253,7 @@ class TAWAOrchestrator:
         if input_path.endswith(('.xlsx', '.xlsm', '.xls')):
             self.needs_preprocessing = True
             self.generate_csv = 'data/inbox/Generate/OCR_for_Picking_New.csv'  # Storage only
-            self.input_csv = 'data/inbox/OCR_for_Picking_New.csv'  # For Loop1-3 processing
+            self.input_csv = 'D:/File/AI/TAWA/data/inbox/OCR_for_Picking_New.csv'  # For Loop1-3 processing
         else:
             self.needs_preprocessing = False
             self.generate_csv = None
@@ -1273,11 +1304,12 @@ def main():
         # Generate processing summary report and send email notification
         print("\n[NOTIFICATION] Generating processing summary report...")
         try:
-            # Generate summary report
+            # Generate summary report with input data included
             report_file = generate_processing_summary_report(
                 summary=summary,
                 config=config,
-                output_dir="reports"
+                output_dir="reports",
+                input_file_path=config.get('excel', {}).get('input_path')
             )
             
             if report_file:
@@ -1288,9 +1320,9 @@ def main():
                 if email_enabled:
                     print("[NOTIFICATION] Sending email notification...")
                     
-                    to_addrs = email_config.get('to_addrs', 'Andrea.guo@hand-usa.com')
+                    to_addrs = email_config.get('to_addrs', 'andrea.guo@hand-usa.com')
                     cc_addrs = email_config.get('cc_addrs', None)
-                    from_account = email_config.get('from_account', 'Andrea.guo@hand-usa.com')
+                    from_addr = email_config.get('from_addr', 'tawaai99@gmail.com')
                     
                     # Prepare email content
                     today = datetime.now().strftime("%Y-%m-%d")
@@ -1330,17 +1362,27 @@ Best regards,
 TAWA Automation System
 """
                     
-                    # Send email with attachment
-                    send_email(
+                    # Send email via Gmail with attachment
+                    from src.utils.gmail_email import send_email_gmail
+                    
+                    # Get Gmail credentials paths from config
+                    credentials_path = email_config.get('gmail_credentials', 'credentials.json')
+                    token_path = email_config.get('gmail_token', 'token.json')
+                    
+                    success = send_email_gmail(
                         to_addrs=to_addrs,
                         subject=subject,
                         body=body,
                         cc=cc_addrs,
                         attachments=[report_file],
-                        from_account_hint=from_account,
+                        from_addr=from_addr,
                         html=False,
-                        display_before_send=False
+                        credentials_path=credentials_path,
+                        token_path=token_path,
                     )
+                    
+                    if not success:
+                        print("[ERROR] Failed to send Gmail email")
                     
                     print(f"[NOTIFICATION] Email sent successfully to {to_addrs}")
                     print(f"[NOTIFICATION] Report attached: {report_file}")

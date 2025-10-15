@@ -1,6 +1,6 @@
-# Gmail API Credentials - DO NOT COMMIT
+# Gmail OAuth2 Credentials - SECURITY CRITICAL
 credentials.json
-token.pickle
+token.json
 
 # Python
 __pycache__/
@@ -23,8 +23,10 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+MANIFEST
 
 # Virtual Environment
+.venv/
 venv/
 ENV/
 env/
@@ -34,24 +36,36 @@ env/
 .idea/
 *.swp
 *.swo
+*~
 
-# Logs and Reports
-logs/
-*.log
-reports/
-state/
+# TAWA Specific
+state/*.json
+state/backup/*.json
+logs/*.csv
+logs/*.txt
+reports/*.xlsx
+reports/*.json
+reports/*.html
+temp/*.xlsx
+temp/*.XLSX
+data/processed/*.csv
+data/processed/*.xlsx
 
-# Data files
-data/inbox/
-*.xlsx
-*.xlsm
-*.csv
+# Backups
+backups/
+*.backup
 
-# Environment
-.env
-.env.local
+# Temporary files
+*.tmp
+test_attachment.txt
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Excel temp files
+~$*.xlsx
+~$*.xlsm
+
+
 

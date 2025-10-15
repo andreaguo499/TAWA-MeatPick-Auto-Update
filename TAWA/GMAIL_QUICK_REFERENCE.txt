@@ -1,0 +1,170 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    TAWA GMAIL INTEGRATION - QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+SETUP (One-Time - ~5 Minutes)
+───────────────────────────────────────────────────────────────────────────────
+1. Install Dependencies:
+   pip install -r requirements.txt
+
+2. Verify credentials.json exists:
+   Location: D:\File\AI\TAWA\credentials.json  ✅ You have this
+
+3. Run test:
+   python test_gmail_integration.py --to your.email@example.com
+
+4. Authorize in browser (opens automatically)
+   - Login with Google account
+   - Grant permissions
+   - Done! (token.json created)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+DAILY USAGE
+───────────────────────────────────────────────────────────────────────────────
+Run TAWA normally:
+   python main.py
+   
+   OR
+   
+   python src/orchestrator_legacy/main.py
+
+Email sent automatically when exceptions found!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+CONFIGURATION (config/config.yml)
+───────────────────────────────────────────────────────────────────────────────
+email:
+  enabled: true
+  provider: "gmail"              # Use "gmail" or "outlook"
+  to_addrs: "Andrea.guo@hand-usa.com"
+  cc_addrs: null
+  from_addr: null
+  gmail_credentials: "credentials.json"
+  gmail_token: "token.json"
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TESTING COMMANDS
+───────────────────────────────────────────────────────────────────────────────
+Full test suite:
+   python test_gmail_integration.py
+
+Custom recipient:
+   python test_gmail_integration.py --to myemail@example.com
+
+Quick email test:
+   python gmail_sample.py --send-to test@example.com --subject "Hi" --body "Test"
+
+Skip auth (if already done):
+   python test_gmail_integration.py --skip-auth
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING
+───────────────────────────────────────────────────────────────────────────────
+Problem: Browser doesn't open
+Fix:     python gmail_sample.py --send-to test@example.com
+
+Problem: credentials.json not found
+Fix:     Verify location: D:\File\AI\TAWA\credentials.json
+
+Problem: Access blocked / This app's request is invalid
+Fix:     Add your email as test user in Google Cloud Console
+         → APIs & Services → OAuth consent screen → Test users
+
+Problem: Token expired
+Fix:     del token.json
+         python test_gmail_integration.py
+
+Problem: Import errors
+Fix:     pip install -r requirements.txt
+
+═══════════════════════════════════════════════════════════════════════════════
+
+FILES OVERVIEW
+───────────────────────────────────────────────────────────────────────────────
+✅ credentials.json         - OAuth client credentials (you have this)
+🔄 token.json              - Created after first OAuth (auto-generated)
+📝 config/config.yml        - Email configuration
+🐍 src/utils/gmail_email.py - Gmail integration module
+🧪 test_gmail_integration.py - Test script
+📖 docs/GMAIL_SETUP_GUIDE.md - Full documentation
+📖 docs/GMAIL_QUICK_START.md - Quick start guide
+
+═══════════════════════════════════════════════════════════════════════════════
+
+SECURITY
+───────────────────────────────────────────────────────────────────────────────
+🚫 NEVER commit:
+   - credentials.json
+   - token.json
+   
+✅ Already protected in .gitignore
+
+═══════════════════════════════════════════════════════════════════════════════
+
+EMAIL FLOW
+───────────────────────────────────────────────────────────────────────────────
+TAWA Processing → Exception Report → Email Config Check → Gmail Auth →
+Send Email + Attachment → Success Log
+
+═══════════════════════════════════════════════════════════════════════════════
+
+SWITCHING PROVIDERS
+───────────────────────────────────────────────────────────────────────────────
+Gmail:
+   email:
+     provider: "gmail"
+     gmail_credentials: "credentials.json"
+
+Outlook:
+   email:
+     provider: "outlook"
+     from_addr: "Andrea.guo@hand-usa.com"
+
+═══════════════════════════════════════════════════════════════════════════════
+
+MULTIPLE RECIPIENTS
+───────────────────────────────────────────────────────────────────────────────
+Option 1 (YAML list):
+   to_addrs:
+     - "user1@example.com"
+     - "user2@example.com"
+
+Option 2 (String):
+   to_addrs: "user1@example.com, user2@example.com"
+
+With CC:
+   cc_addrs:
+     - "manager@example.com"
+
+═══════════════════════════════════════════════════════════════════════════════
+
+CHECKLIST
+───────────────────────────────────────────────────────────────────────────────
+□ credentials.json exists
+□ Dependencies installed
+□ Test script passed
+□ OAuth completed (token.json created)
+□ Config updated (provider = "gmail")
+□ Test email received
+□ Attachment verified
+□ TAWA runs successfully
+
+═══════════════════════════════════════════════════════════════════════════════
+
+HELP & DOCUMENTATION
+───────────────────────────────────────────────────────────────────────────────
+Quick Start:      docs/GMAIL_QUICK_START.md
+Full Guide:       docs/GMAIL_SETUP_GUIDE.md
+Migration Summary: GMAIL_MIGRATION_SUMMARY.md
+Test Help:        python test_gmail_integration.py --help
+
+═══════════════════════════════════════════════════════════════════════════════
+Last Updated: October 10, 2025
+═══════════════════════════════════════════════════════════════════════════════
+
+
+

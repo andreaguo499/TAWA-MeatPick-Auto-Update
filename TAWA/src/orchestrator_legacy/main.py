@@ -5,23 +5,17 @@ import pandas as pd
 from pathlib import Path
 from datetime import datetime
 from utils.io import load_yaml, read_input_df, rename_columns, append_run_log
+from utils.gmail_email import send_email_gmail
 from rules.decision_model import decide_initial_to_confirmation
 from services import lt11
 
-# Conditional imports for email providers
+# Optional Outlook import (for backward compatibility)
 try:
     import win32com.client as win32
     OUTLOOK_AVAILABLE = True
 except ImportError:
     OUTLOOK_AVAILABLE = False
-    print("[WARNING] pywin32 not available - Outlook email disabled")
-
-try:
-    from utils.gmail_sender import send_gmail
-    GMAIL_AVAILABLE = True
-except ImportError:
-    GMAIL_AVAILABLE = False
-    print("[WARNING] Google API libraries not available - Gmail email disabled")
+    print("[Warning] pywin32 not available. Outlook email sending disabled.")
 
 
 def simulate_dry_run_with_retry(row: dict, decision: dict, whs_default: str) -> dict:
@@ -144,7 +138,7 @@ def pick_account(namespace, smtp_address_substr=None):
     return accounts.Item(1)
 
 
-def send_email_outlook(
+def send_email(
     to_addrs,
     subject,
     body,
@@ -163,9 +157,6 @@ def send_email_outlook(
     - html: True to use HTMLBody; False to use Body (plain text)
     - display_before_send: True to preview, False to send directly
     """
-    if not OUTLOOK_AVAILABLE:
-        raise Exception("Outlook email not available - pywin32 not installed")
-    
     outlook, ns = get_outlook_namespace()
     mail = outlook.CreateItem(0)  # 0 = olMailItem
 
@@ -208,85 +199,14 @@ def send_email_outlook(
     return True
 
 
-def send_email(
-    to_addrs,
-    subject,
-    body,
-    cc=None,
-    bcc=None,
-    attachments=None,
-    from_account_hint=None,
-    from_email=None,
-    html=False,
-    display_before_send=False,
-    provider="outlook",
-    credentials_file=None,
-    token_file=None,
-):
-    """
-    Universal email sending function - supports both Outlook and Gmail
-    
-    Args:
-        to_addrs: Recipient email(s)
-        subject: Email subject
-        body: Email body
-        cc: CC recipients (optional)
-        bcc: BCC recipients (optional)
-        attachments: List of file paths to attach
-        from_account_hint: Outlook sender account hint (for Outlook)
-        from_email: Sender email address (for Gmail)
-        html: If True, send as HTML email
-        display_before_send: Preview before sending (Outlook only)
-        provider: "outlook" or "gmail"
-        credentials_file: Path to credentials.json (for Gmail)
-        token_file: Path to token.pickle (for Gmail)
-        
-    Returns:
-        bool: True if successful
-    """
-    provider = provider.lower()
-    
-    if provider == "gmail":
-        if not GMAIL_AVAILABLE:
-            raise Exception("Gmail email not available - Google API libraries not installed")
-        
-        return send_gmail(
-            to_addrs=to_addrs,
-            subject=subject,
-            body=body,
-            cc=cc,
-            bcc=bcc,
-            attachments=attachments,
-            from_email=from_email,
-            credentials_file=credentials_file,
-            token_file=token_file,
-            html=html
-        )
-    
-    elif provider == "outlook":
-        return send_email_outlook(
-            to_addrs=to_addrs,
-            subject=subject,
-            body=body,
-            cc=cc,
-            bcc=bcc,
-            attachments=attachments,
-            from_account_hint=from_account_hint,
-            html=html,
-            display_before_send=display_before_send
-        )
-    
-    else:
-        raise ValueError(f"Unknown email provider: {provider}. Use 'outlook' or 'gmail'")
-
-
-def generate_exception_report(run_log_path: str, output_dir: str = None) -> str:
+def generate_exception_report(run_log_path: str, output_dir: str = None, input_file_path: str = None) -> str:
     """
     Generate exception report Excel file from run log
     
     Args:
         run_log_path: Path to run log CSV file
         output_dir: Output directory for report (default: reports/)
+        input_file_path: Path to input CSV file to include in report (optional)
         
     Returns:
         str: Path to generated Excel report
@@ -305,6 +225,23 @@ def generate_exception_report(run_log_path: str, output_dir: str = None) -> str:
         (df_log['code'] == 'AUTH_NOT_AUTHORIZED')
     ].copy()
     
+    # Read input CSV file if provided
+    df_input = None
+    if input_file_path:
+        input_path = Path(input_file_path)
+        # Try to find CSV version if Excel file is specified
+        if input_path.suffix in ['.xlsx', '.xlsm', '.xls']:
+            csv_path = input_path.parent / "OCR_for_Picking_New.csv"
+            if csv_path.exists():
+                input_path = csv_path
+        
+        if input_path.exists():
+            try:
+                df_input = pd.read_csv(input_path)
+                print(f"[REPORT] Loaded input data from: {input_path}")
+            except Exception as e:
+                print(f"[WARNING] Failed to read input file {input_path}: {e}")
+    
     # Generate report filename with date
     today = datetime.now().strftime("%Y%m%d")
     if output_dir is None:
@@ -317,10 +254,7 @@ def generate_exception_report(run_log_path: str, output_dir: str = None) -> str:
     
     # Create Excel file with formatting
     with pd.ExcelWriter(report_file, engine='openpyxl') as writer:
-        # Write exceptions sheet
-        df_exceptions.to_excel(writer, sheet_name='Exceptions', index=False)
-        
-        # Write summary sheet
+        # Write summary sheet first
         summary_data = {
             'Metric': [
                 'Total Records Processed',
@@ -341,6 +275,14 @@ def generate_exception_report(run_log_path: str, output_dir: str = None) -> str:
         }
         df_summary = pd.DataFrame(summary_data)
         df_summary.to_excel(writer, sheet_name='Summary', index=False)
+        
+        # Write exceptions sheet
+        df_exceptions.to_excel(writer, sheet_name='Exceptions', index=False)
+        
+        # Write input data sheet if available
+        if df_input is not None and not df_input.empty:
+            df_input.to_excel(writer, sheet_name='Input_Data', index=False)
+            print(f"[REPORT] Added Input_Data sheet with {len(df_input)} rows")
     
     print(f"[REPORT] Exception report generated: {report_file}")
     return str(report_file)
@@ -814,10 +756,11 @@ def main():
     # Generate exception report and send email notification (after all processing)
     print("\n[NOTIFICATION] Generating exception report...")
     try:
-        # Generate exception report
+        # Generate exception report with input data included
         report_file = generate_exception_report(
             run_log_path=run_log_path,
-            output_dir=effective_cfg.get('reports_dir', 'reports')
+            output_dir=effective_cfg.get('reports_dir', 'reports'),
+            input_file_path=effective_cfg.get('excel', {}).get('input_path')
         )
         
         if report_file:
@@ -828,10 +771,10 @@ def main():
             if email_enabled:
                 print("[NOTIFICATION] Sending email notification...")
                 
-                # Get email configuration
                 to_addrs = email_config.get('to_addrs', 'Andrea.guo@hand-usa.com')
                 cc_addrs = email_config.get('cc_addrs', None)
-                provider = email_config.get('provider', 'outlook').lower()
+                from_addr = email_config.get('from_addr', 'tawaai99@gmail.com')
+                email_provider = email_config.get('provider', 'gmail').lower()
                 
                 # Prepare email content
                 today = datetime.now().strftime("%Y-%m-%d")
@@ -858,37 +801,51 @@ Best regards,
 TAWA Automation System
 """
                 
-                # Prepare provider-specific parameters
-                if provider == 'gmail':
-                    gmail_config = email_config.get('gmail', {})
-                    send_email(
+                # Send email based on configured provider
+                if email_provider == 'gmail':
+                    # Get Gmail credentials paths from config
+                    credentials_path = email_config.get('gmail_credentials', 'credentials.json')
+                    token_path = email_config.get('gmail_token', 'token.json')
+                    
+                    success = send_email_gmail(
                         to_addrs=to_addrs,
                         subject=subject,
                         body=body,
                         cc=cc_addrs,
                         attachments=[report_file],
-                        from_email=email_config.get('from_email', 'Andrea.guo@hand-usa.com'),
-                        provider='gmail',
-                        credentials_file=gmail_config.get('credentials_file'),
-                        token_file=gmail_config.get('token_file'),
-                        html=False
-                    )
-                else:  # outlook
-                    from_account = email_config.get('from_account', 'Andrea.guo@hand-usa.com')
-                    send_email(
-                        to_addrs=to_addrs,
-                        subject=subject,
-                        body=body,
-                        cc=cc_addrs,
-                        attachments=[report_file],
-                        from_account_hint=from_account,
-                        provider='outlook',
+                        from_addr=from_addr,
                         html=False,
-                        display_before_send=False
+                        credentials_path=credentials_path,
+                        token_path=token_path,
                     )
+                    
+                    if success:
+                        print(f"[NOTIFICATION] Gmail email sent successfully to {to_addrs}")
+                        print(f"[NOTIFICATION] Report attached: {report_file}")
+                    else:
+                        print(f"[ERROR] Failed to send Gmail email")
                 
-                print(f"[NOTIFICATION] Email sent successfully via {provider.upper()} to {to_addrs}")
-                print(f"[NOTIFICATION] Report attached: {report_file}")
+                elif email_provider == 'outlook':
+                    if not OUTLOOK_AVAILABLE:
+                        print("[ERROR] Outlook provider selected but pywin32 not available")
+                    else:
+                        # Use Outlook (legacy method)
+                        send_email(
+                            to_addrs=to_addrs,
+                            subject=subject,
+                            body=body,
+                            cc=cc_addrs,
+                            attachments=[report_file],
+                            from_account_hint=from_addr,
+                            html=False,
+                            display_before_send=False
+                        )
+                        print(f"[NOTIFICATION] Outlook email sent successfully to {to_addrs}")
+                        print(f"[NOTIFICATION] Report attached: {report_file}")
+                
+                else:
+                    print(f"[ERROR] Unknown email provider: {email_provider}")
+                    print("[INFO] Supported providers: gmail, outlook")
             else:
                 print("[INFO] Email notification disabled in config")
                 print(f"[INFO] Report saved to: {report_file}")
