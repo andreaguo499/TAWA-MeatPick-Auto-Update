@@ -50,7 +50,11 @@ WScript.Sleep 150
 
 ' --- Confirm (same as你平时连按回车) ---
 session.findById("wnd[0]").sendVKey 0
-
+session.findById("wnd[0]").sendVKey 0
+session.findById("wnd[0]").sendVKey 0
+session.findById("wnd[0]").sendVKey 0
+session.findById("wnd[0]").sendVKey 0
+session.findById("wnd[0]").sendVKey 0
 ' --- Echo status for caller ---
 Dim msgNo, msgTxt
 On Error Resume Next

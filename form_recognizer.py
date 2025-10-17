@@ -3,6 +3,11 @@
 Enhanced Warehouse Form Recognition System with Google Vision API Integration
 Processes PDF scans of warehouse picking tickets to extract handwritten information.
 """
+import sys
+IS_MAC = sys.platform.startswith("darwin")
+print("IS_MAC:", IS_MAC)
+
+
 
 import cv2
 import numpy as np
@@ -20,14 +25,22 @@ import io
 from datetime import datetime
 import fitz  # PyMuPDF for PDF text extraction
 from pathlib import Path
-from tensorflow.keras.models import load_model
-model = load_model("digit_model.h5", compile=False)
+import statistics
+if not IS_MAC:
+    from tensorflow.keras.models import load_model
+    model = load_model("digit_model.h5", compile=False)
 #from form_recognizer2 import BracketColumnEraser
 import task_creator
 # Database and model imports
 from config.database import db_config
 from models.type import TicketPreprocessingTask, RawData, TaskStatus, TaskType
 from rapidfuzz import fuzz
+
+try:
+    from google.cloud import vision  # noqa: F401
+    GOOGLE_VISION_AVAILABLE = True
+except ImportError:
+    GOOGLE_VISION_AVAILABLE = False
 
 gemini_model1 = "models/gemini-2.0-flash"
 gemini_model2 = "models/gemini-2.0-flash-lite"
@@ -395,6 +408,60 @@ class FormRecognizer:
         annotated = Image.fromarray(cv2.cvtColor(cv_img, cv2.COLOR_BGR2RGB))
         image.paste(annotated)
         return refined_x, y, refined_w, h
+
+    def _draw_row_lines_on_image(self, image: Image.Image, lines: List[int], color=(0, 128, 0)) -> Image.Image:
+        """Return a copy of image with horizontal lines drawn at specified y positions."""
+        if not lines:
+            return image
+        cv_img = cv2.cvtColor(np.array(image), cv2.COLOR_RGB2BGR)
+        h, w = cv_img.shape[:2]
+        for y in lines:
+            y_clamped = min(max(int(round(y)), 0), h - 1)
+            cv2.line(cv_img, (0, y_clamped), (w, y_clamped), color, 1)
+        return Image.fromarray(cv2.cvtColor(cv_img, cv2.COLOR_BGR2RGB))
+
+    def _supplement_row_lines(
+        self,
+        row_lines: List[int],
+        row_start: int,
+        expected_count: int,
+        baseline_gap: float,
+        max_y: int
+    ) -> List[int]:
+        """
+        Ensure the number of row separators matches expected_count by splitting large gaps.
+        """
+        if expected_count <= 0:
+            return row_lines
+
+        lines = sorted(row_lines)
+        gap_fallback = baseline_gap if baseline_gap > 0 else 40
+
+        if not lines:
+            return [
+                int(round(row_start + gap_fallback * (idx + 1)))
+                for idx in range(expected_count)
+            ]
+
+        while len(lines) < expected_count:
+            segments = []
+            prev = row_start
+            for line in lines:
+                segments.append((line - prev, prev, line))
+                prev = line
+            segments.append((gap_fallback, prev, prev + gap_fallback))
+            gap, start, end = max(segments, key=lambda s: s[0])
+            if gap <= 1:
+                break
+            new_line = int(round(start + gap / 2))
+            new_line = min(max(new_line, row_start + 1), max_y - 1)
+            if new_line not in lines:
+                lines.append(new_line)
+                lines.sort()
+            else:
+                break
+
+        return sorted(set(min(max(line, row_start + 1), max_y - 1) for line in lines))
     
     def __init__(self, aws_enabled=False, google_vision_enabled=False, confidence_threshold=0.8, use_mock_llm: bool=False, debug_show_images: bool=False):
         """
@@ -466,27 +533,41 @@ class FormRecognizer:
         return masked_pil
            
 
-    def detect_table_grid(self, image: Image.Image, header_bbox: Tuple[int, int, int, int]) -> List[int]:        
+    def detect_table_grid(
+        self,
+        image: Image.Image,
+        header_bbox: Tuple[int, int, int, int],
+        save_path: Optional[Path] = None,
+        digit_anchors: Optional[List[Dict[str, int]]] = None
+    ) -> Dict[str, List]:
         """
-        Detect table rows by finding seven-digit numbers at the start of each row and drawing lines under them.
-        Refined: Skip the first detected row line and then draw lines for every other cluster only.
+        Detect table rows by aggregating OCR text lines within the central band of the page.
+        After every pair of consecutive text lines, draw a horizontal guide to mark the row boundary.
         """
         print(f"🐞 DEBUG detect_table_grid: header_bbox={header_bbox}")
         x, y, w, h = header_bbox
-        header_line_y = y + h
         img_w, img_h = image.size
-        half_w = img_w // 2
+        valid_y_min = 0
+        valid_y_max = img_h
+        left_x_max = int(img_w * 0.45)
+        print(f"🔍 Left x threshold for item anchors: {left_x_max}")
 
         # Convert to OpenCV and draw header box
         cv_img = cv2.cvtColor(np.array(image), cv2.COLOR_RGB2BGR)
         cv2.rectangle(cv_img, (x, y), (x + w, y + h), (0, 128, 0), 2)
+        cv2.rectangle(cv_img, (0, valid_y_min), (img_w, valid_y_max), (255, 0, 0), 1)
 
         # OCR for tokens
         gray = cv2.cvtColor(cv_img, cv2.COLOR_BGR2GRAY)
         data = pytesseract.image_to_data(gray, output_type=pytesseract.Output.DICT)
 
-        # Collect bottom y-positions of tokens left of midpoint and under header
-        ys = []
+        # Capture OCR tokens within the vertical band
+        lines = {}
+        seven_digit_tokens = []
+        if digit_anchors:
+            print(f"🔁 Prefilling {len(digit_anchors)} digit anchors from previous pass")
+            seven_digit_tokens.extend(anchor.copy() for anchor in digit_anchors)
+        conf_values = data.get('conf', [0]*len(data.get('text', [])))
         for i, txt in enumerate(data.get('text', [])):
             txt = txt.strip()
             if not txt:
@@ -494,39 +575,210 @@ class FormRecognizer:
             x_i = data['left'][i]
             y_i = data['top'][i]
             h_i = data['height'][i]
-            if x_i < half_w and y_i > header_line_y:
-                ys.append(y_i + h_i)
+            conf = float(conf_values[i])
 
-        if not ys:
-            print("🐞 DEBUG: No tokens found for grid detection")
-            return []
-
-        # Cluster y-values within tolerance of header height
-        tol = h
-        ys.sort()
-        clusters = []
-        for y_val in ys:
-            if not clusters or abs(y_val - clusters[-1][0]) > tol:
-                clusters.append([y_val])
-            else:
-                clusters[-1].append(y_val)
-
-        # Draw a line for every other cluster, skipping the first
-        row_lines = []
-        for idx, cluster in enumerate(clusters):
-            # Skip the first cluster, then draw every other line (odd idx after skipping)
-            if idx == 0 or idx % 2 == 0:
+            # skip tokens outside our area of interest
+            if conf < 0:
                 continue
-            y_end = max(cluster)
-            print(f"🐞 DEBUG: Drawing cluster end line for cluster {idx} at y={y_end}")
-            cv2.line(cv_img, (0, y_end), (img_w, y_end), (0, 128, 0), 1)
+            bottom_y = y_i + h_i
+            if not (valid_y_min <= bottom_y <= valid_y_max):
+                if txt.isdigit() and 5 <= len(txt) <= 8:
+                    print(f"⚪ Skipping digits {txt} at y={bottom_y} outside vertical band ({valid_y_min}-{valid_y_max})")
+                continue
+            if x_i > left_x_max:
+                if txt.isdigit() and 5 <= len(txt) <= 8:
+                    print(f"⚪ Skipping digits {txt} at x={x_i} beyond left bound {left_x_max}")
+                continue
+            if re.fullmatch(r'\d{6,8}', txt):
+                print(f"✅ Detected digit token {txt} @ (x={x_i}, y={y_i}, conf={conf})")
+                cv2.rectangle(cv_img, (x_i, y_i), (x_i + data['width'][i], y_i + h_i), (255, 0, 255), 1)
+                seven_digit_tokens.append({
+                    'text': txt,
+                    'top': y_i,
+                    'bottom': bottom_y,
+                    'left': x_i,
+                    'right': x_i + data['width'][i]
+                })
+            line_id = (
+                data.get('block_num', [0]*len(data.get('text', [])))[i],
+                data.get('par_num', [0]*len(data.get('text', [])))[i],
+                data.get('line_num', [0]*len(data.get('text', [])))[i]
+            )
+            info = lines.setdefault(line_id, {
+                'top': y_i,
+                'bottom': bottom_y,
+                'min_x': x_i,
+                'max_x': x_i + data['width'][i],
+                'count': 0,
+                'tokens': []
+            })
+            info['top'] = min(info['top'], y_i)
+            info['bottom'] = max(info['bottom'], bottom_y)
+            info['min_x'] = min(info['min_x'], x_i)
+            info['max_x'] = max(info['max_x'], x_i + data['width'][i])
+            info['count'] += 1
+            info['tokens'].append({
+                'text': txt,
+                'left': x_i,
+                'right': x_i + data['width'][i],
+                'top': y_i,
+                'bottom': bottom_y
+            })
+
+        # Allow fallback detection by merging digit tokens within the same OCR line
+        for info in lines.values():
+            token_seq = sorted(info.get('tokens', []), key=lambda t: t['left'])
+            current_seq = []
+            max_gap = 12
+            for token in token_seq:
+                if re.fullmatch(r'\d+', token['text']):
+                    if current_seq and token['left'] - current_seq[-1]['right'] <= max_gap:
+                        current_seq.append(token)
+                    else:
+                        if current_seq:
+                            number = ''.join(t['text'] for t in current_seq)
+                            if 5 <= len(number) <= 8 and current_seq[0]['left'] <= left_x_max:
+                                print(f"🔧 Merged digit run {number} from tokens {[t['text'] for t in current_seq]}")
+                                seven_digit_tokens.append({
+                                    'text': number,
+                                    'top': min(t['top'] for t in current_seq),
+                                    'bottom': max(t['bottom'] for t in current_seq),
+                                    'left': current_seq[0]['left'],
+                                    'right': current_seq[-1]['right']
+                                })
+                        current_seq = [token]
+                else:
+                    if current_seq:
+                        number = ''.join(t['text'] for t in current_seq)
+                        if 5 <= len(number) <= 8 and current_seq[0]['left'] <= left_x_max:
+                            print(f"🔧 Merged digit run {number} from tokens {[t['text'] for t in current_seq]}")
+                            seven_digit_tokens.append({
+                                'text': number,
+                                'top': min(t['top'] for t in current_seq),
+                                'bottom': max(t['bottom'] for t in current_seq),
+                                'left': current_seq[0]['left'],
+                                'right': current_seq[-1]['right']
+                            })
+                        current_seq = []
+            if current_seq:
+                number = ''.join(t['text'] for t in current_seq)
+                if 5 <= len(number) <= 8 and current_seq[0]['left'] <= left_x_max:
+                    print(f"🔧 Merged digit run {number} from tokens {[t['text'] for t in current_seq]}")
+                    seven_digit_tokens.append({
+                        'text': number,
+                        'top': min(t['top'] for t in current_seq),
+                        'bottom': max(t['bottom'] for t in current_seq),
+                        'left': current_seq[0]['left'],
+                        'right': current_seq[-1]['right']
+                    })
+
+        print(f"🔍 Total digit anchors collected: {len(seven_digit_tokens)}")
+        if len(seven_digit_tokens) < 1:
+            print("🐞 DEBUG: No seven-digit item numbers found for row detection")
+            return {'row_lines': [], 'digit_anchors': []}
+
+        # Sort by vertical position and ensure unique rows by merging close detections
+        seven_digit_tokens.sort(key=lambda t: t['top'])
+        merged_starts = []
+        merge_tol = 8  # pixels
+        for token in seven_digit_tokens:
+            if not merged_starts:
+                merged_starts.append(token)
+                print(f"🔷 Seed row from token {token['text']} top={token['top']} bottom={token['bottom']}")
+                continue
+            last = merged_starts[-1]
+            if abs(token['top'] - last['top']) <= merge_tol:
+                last['top'] = min(last['top'], token['top'])
+                last['bottom'] = max(last['bottom'], token['bottom'])
+                last['left'] = min(last['left'], token['left'])
+                last['right'] = max(last['right'], token['right'])
+                print(f"🔄 Merged token {token['text']} into existing row: new top={last['top']} bottom={last['bottom']}")
+            else:
+                merged_starts.append(token)
+                print(f"➕ New row anchor {token['text']} top={token['top']} bottom={token['bottom']}")
+
+        if len(merged_starts) < 1:
+            print("🐞 DEBUG: Seven-digit numbers merged to zero rows")
+            return {'row_lines': [], 'digit_anchors': []}
+
+        # Determine average row height using surrounding OCR lines as fallback
+        if lines:
+            line_heights = [max(1, info['bottom'] - info['top']) for info in lines.values()]
+            avg_line_height = statistics.mean(line_heights) if line_heights else 20
+            median_line_height = statistics.median(line_heights) if line_heights else avg_line_height
+        else:
+            height_samples = [max(5, token['bottom'] - token['top']) for token in merged_starts]
+            avg_line_height = statistics.mean(height_samples) if height_samples else 20
+            median_line_height = statistics.median(height_samples) if height_samples else avg_line_height
+
+        row_lines = []
+        row_tops = [int(round(token['top'])) for token in merged_starts]
+        spacing_candidates = [row_tops[i+1] - row_tops[i] for i in range(len(row_tops) - 1) if row_tops[i+1] > row_tops[i]]
+        baseline_spacing = (
+            statistics.median(spacing_candidates)
+            if spacing_candidates
+            else avg_line_height
+        )
+        for idx, token in enumerate(merged_starts):
+            if idx + 1 < len(merged_starts):
+                next_top = merged_starts[idx + 1]['top']
+                y_end = int(round(next_top))
+                if y_end <= token['bottom']:
+                    y_end = int(round(token['bottom'] + max(3, avg_line_height * 0.2)))
+            else:
+                y_end = int(round(token['top'] + baseline_spacing))
+            if row_lines and y_end <= row_lines[-1]:
+                y_end = row_lines[-1] + max(3, int(round(avg_line_height * 0.25)))
+            y_end = min(max(y_end, valid_y_min), valid_y_max)
+            cv2.rectangle(
+                cv_img,
+                (token['left'], int(token['top'])),
+                (token['right'], int(token['bottom'])),
+                (0, 0, 255),
+                2
+            )
+            label = f"{idx+1}:{token['text']}"
+            cv2.putText(
+                cv_img,
+                label,
+                (token['left'], max(valid_y_min, int(token['top']) - 5)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.5,
+                (0, 0, 255),
+                1,
+                cv2.LINE_AA
+            )
+            print(f"🐞 DEBUG: Drawing row line {idx+1} for token top={token['top']} bottom={token['bottom']} → y={y_end}")
             row_lines.append(y_end)
+
+        # Enforce even distribution by checking spacing consistency
+        deduped = []
+        for end in row_lines:
+            end = min(max(end, valid_y_min), valid_y_max)
+            if deduped and abs(end - deduped[-1]) <= 2:
+                continue
+            deduped.append(end)
+        row_lines = deduped
+
+        for end in row_lines:
+            cv2.line(cv_img, (0, end), (img_w, end), (0, 128, 0), 1)
 
         # Show annotated image and return the lines
         annotated = Image.fromarray(cv2.cvtColor(cv_img, cv2.COLOR_BGR2RGB))
+        if save_path:
+            try:
+                annotated.save(save_path)
+                print(f"💾 Saved grid debug image: {save_path}")
+            except Exception as e:
+                print(f"⚠️ Failed to save grid debug image {save_path}: {e}")
         if self.debug_show_images:
             annotated.show()
-        return row_lines
+        return {
+            'row_lines': row_lines,
+            'digit_anchors': merged_starts,
+            'avg_line_height': avg_line_height,
+            'baseline_spacing': baseline_spacing if 'baseline_spacing' in locals() else avg_line_height
+        }
 
     def extract_text_with_coordinates(self, image: Image.Image, debug: bool = False) -> Dict:
         """Extract text with bounding box coordinates using Tesseract and optionally Google Vision."""
@@ -857,15 +1109,21 @@ class FormRecognizer:
             }
         }
         all_analysis=[]
+        output_dir = Path(output_folder)
+        output_dir.mkdir(parents=True, exist_ok=True)
         # Open PDF with PyMuPDF for digital text extraction
         doc = fitz.open(pdf_path)
 
         for page_num, image in enumerate(images, 1):
             print(f"📄 Processing page {page_num}...")
 
+            digit_anchors = []
+            baseline_gap = 40
             try:
                 x1, y1, w1, h1 = self.find_and_draw_header(image, "Qty Order")
-                row_boxes1 = self.detect_table_grid(image, (x1, y1, w1, h1))
+                grid_info1 = self.detect_table_grid(image, (x1, y1, w1, h1))
+                row_boxes1 = grid_info1.get('row_lines', [])
+                digit_anchors = grid_info1.get('digit_anchors', [])
                 #print(f"Detected row boxes: {row_boxes}")
             except Exception as e:
                 print(f"❌ Error finding header: {e}")
@@ -879,38 +1137,92 @@ class FormRecognizer:
                 temp_image_path = None
                 # processor = BracketColumnEraser()
                 # # INSERT_YOUR_CODE
-                # # 将image保存到一个临时路径，传递给processor
+
                 # import tempfile
                 # temp_image_path = None
                 # with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
                 #     temp_image_path = tmp.name
                 #     image.save(temp_image_path)
-                # # 使用BracketColumnEraser处理图像
+
                 # process_result = processor.process_image(
                 #     image_path=temp_image_path,
                 #     output_path="table_without_bracket_columns.png",
                 #     visualize=False,
                 #     confidence_threshold=0.3
                 # )
-                # 读取擦除括号列后的图像（如果有输出路径）
+
                 if process_result.get('output_path'):
                     masked_image = Image.open(process_result['output_path'])
                 else:
                     masked_image = self.mask_brackets(image, x2, y2, w2, h2)
-                row_boxes2 = self.detect_table_grid(masked_image, (x2, y2, w2, h2))
+                debug_image_path = output_dir / f"page_{page_num:02d}_masked_grid.png"
+                grid_info2 = self.detect_table_grid(
+                    masked_image,
+                    (x2, y2, w2, h2),
+                    save_path=debug_image_path,
+                    digit_anchors=digit_anchors
+                )
+                row_boxes2 = grid_info2.get('row_lines', [])
+                digit_anchors = grid_info2.get('digit_anchors', digit_anchors)
+                baseline_gap = grid_info2.get('baseline_spacing', grid_info2.get('avg_line_height', 40))
             except Exception as e:
                 print(f"❌ Error finding header: {e}")
             finally:
-                # 清理临时文件
+                # clear temp files
                 if temp_image_path and os.path.exists(temp_image_path):
                     try:
                         os.unlink(temp_image_path)
-                        print(f"已清理临时文件: {temp_image_path}")
+                        print(f"Temp files cleared: {temp_image_path}")
                     except Exception as e:
-                        print(f"清理临时文件失败: {e}")
+                        print(f"Failed to clear temp files: {e}")
             # LLM analysis (mock or real)
             llm_analysis = self.analyze_with_llm(masked_image,pdf_path, page_num)
             print(llm_analysis)
+
+            expected_items = []
+            items_data = llm_analysis.get('Items') if isinstance(llm_analysis, dict) else []
+            if isinstance(items_data, list):
+                for item in items_data:
+                    value = None
+                    if isinstance(item, dict):
+                        val_field = item.get('Item')
+                        if isinstance(val_field, dict):
+                            value = val_field.get('value')
+                        elif isinstance(val_field, str):
+                            value = val_field
+                    if value is None:
+                        continue
+                    digits = ''.join(ch for ch in str(value) if ch.isdigit())
+                    if digits:
+                        expected_items.append(digits)
+
+            recognized_digits = [anchor.get('text') for anchor in digit_anchors if anchor.get('text')]
+
+            if expected_items:
+                missing_numbers = [num for num in expected_items if num not in recognized_digits]
+                if missing_numbers:
+                    print(f"⚠️ Missing digit anchors from OCR: {missing_numbers}")
+                expected_count = len(expected_items)
+                if len(row_boxes2) < expected_count:
+                    print(f"⚙️ Adjusting row lines from {len(row_boxes2)} to {expected_count} using LLM guidance")
+                    row_boxes2 = self._supplement_row_lines(
+                        row_lines=row_boxes2,
+                        row_start=y2 + h2,
+                        expected_count=expected_count,
+                        baseline_gap=baseline_gap,
+                        max_y=masked_image.height
+                    )
+                # Log rows for debugging
+                for idx, (line, expected) in enumerate(zip(row_boxes2, expected_items), 1):
+                    print(f"🔗 Row {idx}: line_y={line}, expected item={expected}")
+
+            # Update debug image with final row lines
+            if debug_image_path and row_boxes2:
+                final_debug_image = self._draw_row_lines_on_image(masked_image, row_boxes2)
+                try:
+                    final_debug_image.save(debug_image_path)
+                except Exception as save_err:
+                    print(f"⚠️ Failed to overwrite debug grid image {debug_image_path}: {save_err}")
 
             # --- Extract handwritten Picked values per row ---
             # if 'row_boxes2' in locals() and 'masked_image' in locals():
@@ -1086,8 +1398,9 @@ class FormRecognizer:
                         os.system(f"open {cropped2_fname}")
                     # Call LLM to extract second handwritten number
                     #override2 = self.extract_second_handwritten_llm(crop2)  #replace with using own model
-                    override2 =predict_with_model(model,cropped2_fname) 
-                    handwritten_qty2.append(override2)
+                    if not IS_MAC:
+                        override2 =predict_with_model(model,cropped2_fname) 
+                        handwritten_qty2.append(override2)
                 llm_analysis['handwritten_qty2'] = handwritten_qty2
 
             print("🔍 Second handwritten overrides:", json.dumps(handwritten_qty2, indent=2))
@@ -1167,7 +1480,7 @@ def main():
     )
     
 
-    print("🔎 正在监控 input_pdfs 文件夹，有新文件将自动处理...")
+    print("🔎 Monitoring input_pdfs folder. Will process automatically if a new file is found ...")
 
     input_folder = input_folder_path
     output_folder = output_folder_path
@@ -1181,10 +1494,10 @@ def main():
         while True:
             pdf_files = sorted(input_folder.glob("*.pdf"))
             if pdf_files:
-                # 只处理一个文件
+                # One file a time
                 pdf_file = pdf_files[0]
 
-                print(f"🚀 检测到新文件: {pdf_file.name}，开始处理...")
+                print(f"🚀 A new file is detected: {pdf_file.name}, start processing ...")
                 per_pdf_output_folder = output_folder / pdf_file.stem
                 per_pdf_output_folder.mkdir(exist_ok=True)
                 result,llm_analysis = recognizer.process_pdf(str(pdf_file),str(per_pdf_output_folder))
@@ -1226,23 +1539,21 @@ def main():
                 # except Exception as e:
                 #     print(f"❌ Error creating database record: {e}")
 
-        
-                # 保存结果到输出目录
-                # 为每个PDF文件创建一个专属的输出文件夹（以PDF文件名为名，不含扩展名）
+    
 
                 output_path = per_pdf_output_folder / f"{pdf_file.stem}_result.json"
                 with open(output_path, "w", encoding="utf-8") as f:
                     json.dump(llm_analysis, f, ensure_ascii=False, indent=2)
-                print(f"✅ 处理完成，结果已保存到: {output_path}")
-                # 处理后移动到 processed 文件夹
+                print(f"✅ Finished processing. Results saved to: {output_path}")
+
                 dest_path = processed_folder / pdf_file.name
                 shutil.move(str(pdf_file), str(dest_path))
                 task_creator.create(pdf_file=str(dest_path),json_file=str(output_path))
-                print(f"📦 已将 {pdf_file.name} 移动到 {processed_folder}")
+                print(f"📦 {pdf_file.name} has been moved to {processed_folder}")
             else:
-                time.sleep(2)  # 没有文件时等待2秒
+                time.sleep(2)  # 
     except KeyboardInterrupt:
-        print("🛑 监控已停止。")
+        print("🛑 Stopped monitoring")
 
 
 if __name__ == "__main__":

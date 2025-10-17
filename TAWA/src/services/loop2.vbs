@@ -48,10 +48,10 @@ WScript.Sleep 300
 Dim msgNo, statusText, targetQty, allowedQty, delta
 targetQty = CDbl(Replace(qty, ",", "."))  ' 传入的 Picked_sum
 
-' 1) 选择正确的标签页并填写目标数量
+' 1) 选择正确的标签页并填写目标数量 (使用 LFIMG - 实际交货数量)
 session.findById("wnd[0]/usr/tabsTAXI_TABSTRIP_ITEM/tabpT\04").select
-session.findById("wnd[0]/usr/tabsTAXI_TABSTRIP_ITEM/tabpT\04/ssubSUBSCREEN_BODY:SAPMV50A:3106/txtLIPS-BRGEW").text = CStr(targetQty)
-session.findById("wnd[0]/usr/tabsTAXI_TABSTRIP_ITEM/tabpT\04/ssubSUBSCREEN_BODY:SAPMV50A:3106/txtLIPS-BRGEW").caretPosition = Len(CStr(targetQty))
+session.findById("wnd[0]/usr/tabsTAXI_TABSTRIP_ITEM/tabpT\04/ssubSUBSCREEN_BODY:SAPMV50A:3106/txtLIPS-LFIMG").text = CStr(targetQty)
+session.findById("wnd[0]/usr/tabsTAXI_TABSTRIP_ITEM/tabpT\04/ssubSUBSCREEN_BODY:SAPMV50A:3106/txtLIPS-LFIMG").caretPosition = Len(CStr(targetQty))
 session.findById("wnd[0]").sendVKey 0
 WScript.Sleep 200
 
@@ -74,9 +74,9 @@ If msgNo = "150" Then
   If matches.Count > 0 Then
     allowedQty = CDbl(Replace(matches(0).Value, ",", "."))
 
-    ' 4) 用允许数量回填并回车
-    session.findById("wnd[0]/usr/tabsTAXI_TABSTRIP_ITEM/tabpT\04/ssubSUBSCREEN_BODY:SAPMV50A:3106/txtLIPS-BRGEW").text = CStr(allowedQty)
-    session.findById("wnd[0]/usr/tabsTAXI_TABSTRIP_ITEM/tabpT\04/ssubSUBSCREEN_BODY:SAPMV50A:3106/txtLIPS-BRGEW").caretPosition = Len(CStr(allowedQty))
+    ' 4) 用允许数量回填并回车 (使用 LFIMG - 实际交货数量)
+    session.findById("wnd[0]/usr/tabsTAXI_TABSTRIP_ITEM/tabpT\04/ssubSUBSCREEN_BODY:SAPMV50A:3106/txtLIPS-LFIMG").text = CStr(allowedQty)
+    session.findById("wnd[0]/usr/tabsTAXI_TABSTRIP_ITEM/tabpT\04/ssubSUBSCREEN_BODY:SAPMV50A:3106/txtLIPS-LFIMG").caretPosition = Len(CStr(allowedQty))
     session.findById("wnd[0]").sendVKey 0
     WScript.Sleep 150
 

@@ -18,18 +18,18 @@ class APIMode(Enum):
 
 @dataclass
 class PickingOrderData:
-    """拣货单数据结构"""
-    TO: str  # Transfer Order 转移订单号
-    OB: str  # Outbound 出库单号  
-    Items: List[Dict[str, Any]]  # 物料项目列表
+    """Picking order data structure"""
+    TO: str  # Transfer Order number
+    OB: str  # Outbound delivery number
+    Items: List[Dict[str, Any]]  # Material items list
 
 @dataclass
 class PageData:
-    """单页数据结构"""
+    """Single page data structure"""
     page_number: int
-    TO: str  # Transfer Order 转移订单号
-    OB: str  # Outbound 出库单号  
-    Items: List[Dict[str, Any]]  # 该页的物料项目列表
+    TO: str  # Transfer Order number
+    OB: str  # Outbound delivery number
+    Items: List[Dict[str, Any]]  # Material items list for this page
 
 @dataclass
 class TaskReviewData:
@@ -37,8 +37,8 @@ class TaskReviewData:
     instance_id: str
     created_at: str
     file_info: Dict[str, Any]
-    pdf_data: str  # Base64编码的PDF数据
-    pages_data: List[PageData]  # 每页对应的数据
+    pdf_data: str  # Base64 encoded PDF data
+    pages_data: List[PageData]  # Data corresponding to each page
     total_pages: int
     review_reason: str
     current_operation_index: int
@@ -46,60 +46,60 @@ class TaskReviewData:
 @dataclass
 class ReviewSubmission:
     task_id: str
-    corrected_pages_data: List[PageData]  # 修正后的分页数据
+    corrected_pages_data: List[PageData]  # Corrected page data
     action: str  # "approve" or "reject"
     comments: Optional[str] = None
 
 class TaskReviewAPIHandler(ABC):
-    """处理任务审核相关API调用的抽象基类"""
+    """Abstract base class for handling task review related API calls"""
     
     @abstractmethod
     async def get_human_review_tasks(self) -> List[Dict[str, Any]]:
-        """获取所有需要人工审核的任务"""
+        """Get all tasks that need human review"""
         pass
     
     @abstractmethod
     async def get_reviewed_tasks(self) -> List[Dict[str, Any]]:
-        """获取所有已审核完成的任务"""
+        """Get all tasks that have been reviewed"""
         pass
     
     @abstractmethod
     async def get_draft_tasks(self) -> List[Dict[str, Any]]:
-        """获取所有有草稿的任务"""
+        """Get all tasks with drafts"""
         pass
     
     @abstractmethod 
     async def get_task_detail(self, task_id: str) -> Optional[Dict[str, Any]]:
-        """获取特定任务的详细信息"""
+        """Get detailed information for a specific task"""
         pass
     
     @abstractmethod
     async def submit_review(self, submission: Dict[str, Any]) -> Dict[str, Any]:
-        """提交审核结果"""
+        """Submit review results"""
         pass
     
     @abstractmethod
     async def save_draft(self, draft: Dict[str, Any]) -> Dict[str, Any]:
-        """保存审核草稿"""
+        """Save review draft"""
         pass
 
 class MockTaskReviewAPIHandler(TaskReviewAPIHandler):
-    """Mock数据处理器，用于前端开发和测试"""
+    """Mock data handler for frontend development and testing"""
     
     def __init__(self):
         self.mock_tasks = self._generate_mock_data()
     
     async def get_human_review_tasks(self) -> List[Dict[str, Any]]:
-        await asyncio.sleep(0.5)  # 模拟网络延迟
+        await asyncio.sleep(0.5)  # Simulate network latency
         return [self._task_to_list_item_dict(task) for task in self.mock_tasks]
     
     async def get_reviewed_tasks(self) -> List[Dict[str, Any]]:
-        await asyncio.sleep(0.5)  # 模拟网络延迟
+        await asyncio.sleep(0.5)  # Simulate network latency
         # In mock mode, return empty list or some sample reviewed tasks
         return []
     
     async def get_draft_tasks(self) -> List[Dict[str, Any]]:
-        await asyncio.sleep(0.5)  # 模拟网络延迟
+        await asyncio.sleep(0.5)  # Simulate network latency
         # In mock mode, return empty list
         return []
     
@@ -113,8 +113,8 @@ class MockTaskReviewAPIHandler(TaskReviewAPIHandler):
         }
     
     def _task_to_list_item_dict(self, task: TaskReviewData) -> Dict[str, Any]:
-        """转换为轻量级的列表项数据，不包含PDF数据和详细页面数据"""
-        # 计算摘要统计信息
+        """Convert to lightweight list item data without PDF data and detailed page data"""
+        # Calculate summary statistics
         all_items = []
         to_numbers = set()
         ob_numbers = set()
@@ -157,7 +157,7 @@ class MockTaskReviewAPIHandler(TaskReviewAPIHandler):
         }
     
     def _task_to_dict(self, task: TaskReviewData) -> Dict[str, Any]:
-        """转换为完整的任务数据，包含所有详细信息（用于详情视图）"""
+        """Convert to complete task data with all detailed information (for detail view)"""
         return {
             "task_id": task.task_id,
             "instance_id": task.instance_id,
@@ -178,10 +178,10 @@ class MockTaskReviewAPIHandler(TaskReviewAPIHandler):
         }
     
     def _generate_mock_data(self) -> List[TaskReviewData]:
-        """生成模拟的拣货单数据"""
+        """Generate mock picking order data"""
         import base64
         
-        # 生成一个最小但有效的PDF文档
+        # Generate a minimal but valid PDF document
         pdf_content = """%PDF-1.4
 1 0 obj
 <<
@@ -330,9 +330,9 @@ startxref
             mock_pdf_base64 = base64.b64encode(pdf_content.encode('latin1')).decode()
         
         
-        # 生成不同页面的数据
+        # Generate data for different pages
         mock_pages_data = [
-            # Task 1 - 3页数据
+            # Task 1 - 3 pages of data
             [
                 {
                     "page_number": 1,
@@ -362,7 +362,7 @@ startxref
                     ]
                 }
             ],
-            # Task 2 - 2页数据
+            # Task 2 - 2 pages of data
             [
                 {
                     "page_number": 1,
@@ -386,13 +386,13 @@ startxref
         ]
         
         review_reasons = [
-            "OCR无法准确识别TO号码",
-            "物料编码CVEG45识别置信度低"
+            "OCR cannot accurately recognize TO number",
+            "Low confidence in recognizing material code CVEG45"
         ]
         
         tasks = []
         for i, pages_data in enumerate(mock_pages_data):
-            # 创建PageData对象列表
+            # Create PageData object list
             page_objects = []
             for page_data in pages_data:
                 page_objects.append(PageData(
@@ -421,7 +421,7 @@ startxref
         return tasks
 
 class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
-    """真实数据库处理器"""
+    """Real database handler"""
     
     def __init__(self):
         self.collection = db_config.get_collection("workflow_tasks")
@@ -482,9 +482,9 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
             return []
     
     def _convert_doc_to_list_item_dict(self, doc: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        """将数据库文档转换为轻量级的列表项字典"""
+        """Convert database document to lightweight list item dictionary"""
         try:
-            # 获取原始数据
+            # Get raw data
             rawdata = doc.get("rawdata", {})
             pdf_path = rawdata.get("pdf_path", "")
             extracted_data = rawdata.get("extracted_data", [])
@@ -494,31 +494,31 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
             has_draft = bool(draft)
             draft_saved_at = draft.get("saved_at", "") if has_draft else ""
             
-            # 构建文件信息
+            # Build file information
             filename = os.path.basename(pdf_path) if pdf_path else "unknown.pdf"
             file_info = {
                 "filename": filename,
                 "file_path": pdf_path
             }
             
-            # 计算摘要统计信息
+            # Calculate summary statistics
             total_pages = 0
             all_items = []
             to_numbers = set()
             ob_numbers = set()
             
-            # extracted_data 是页面数组
+            # extracted_data is page array
             if isinstance(extracted_data, list):
                 total_pages = len(extracted_data)
                 
                 for page_info in extracted_data:
-                    # 获取TO和OB
+                    # Get TO and OB
                     if page_info.get("TO", {}).get("value"):
                         to_numbers.add(page_info["TO"]["value"])
                     if page_info.get("OB", {}).get("value"):
                         ob_numbers.add(page_info["OB"]["value"])
                     
-                    # 统计物料项目
+                    # Count material items
                     items = page_info.get("Items", [])
                     all_items.extend(items)
             
@@ -537,7 +537,7 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
                     "ob_number": ",".join([str(x) for x in list(ob_numbers)]) if ob_numbers else "",
                     "items_count": len(all_items)
                 },
-                "review_reason": extracted_data[0].get("review_reason", "需要人工审核") if extracted_data else "需要人工审核",
+                "review_reason": extracted_data[0].get("review_reason", "Needs human review") if extracted_data else "Needs human review",
                 "has_draft": has_draft,
                 "draft_saved_at": draft_saved_at
             }
@@ -546,22 +546,22 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
             return None
     
     def _convert_reviewed_doc_to_dict(self, doc: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        """将已审核的数据库文档转换为列表项字典"""
+        """Convert reviewed database document to list item dictionary"""
         try:
-            # 获取原始数据和审核后的数据
+            # Get raw data and reviewed data
             rawdata = doc.get("rawdata", {})
             fixed_data = doc.get("fixed_data", {})
             pdf_path = rawdata.get("pdf_path", "")
             corrected_pages_data = fixed_data.get("corrected_pages_data", [])
             
-            # 构建文件信息
+            # Build file information
             filename = os.path.basename(pdf_path) if pdf_path else "unknown.pdf"
             file_info = {
                 "filename": filename,
                 "file_path": pdf_path
             }
             
-            # 计算摘要统计信息（从审核后的数据）
+            # Calculate summary statistics (from reviewed data)
             total_pages = 0
             all_items = []
             to_numbers = set()
@@ -571,17 +571,17 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
                 total_pages = len(corrected_pages_data)
                 
                 for page_info in corrected_pages_data:
-                    # 获取TO和OB
+                    # Get TO and OB
                     if page_info.get("TO"):
                         to_numbers.add(page_info["TO"])
                     if page_info.get("OB"):
                         ob_numbers.add(page_info["OB"])
                     
-                    # 统计物料项目
+                    # Count material items
                     items = page_info.get("Items", [])
                     all_items.extend(items)
             
-            # 获取审核信息
+            # Get review information
             action = fixed_data.get("action", "unknown")
             reviewed_at = fixed_data.get("reviewed_at", "")
             comments = fixed_data.get("comments", "")
@@ -624,14 +624,14 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
             return None
     
     def _convert_doc_to_dict(self, doc: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        """将数据库文档转换为完整的字典（用于详情视图）"""
+        """Convert database document to complete dictionary (for detail view)"""
         try:
-            # 获取原始数据
+            # Get raw data
             rawdata = doc.get("rawdata", {})
             pdf_path = rawdata.get("pdf_path", "")
             extracted_data = rawdata.get("extracted_data", [])
             
-            # 读取PDF文件并转换为base64
+            # Read PDF file and convert to base64
             pdf_data = ""
             if pdf_path and os.path.exists(pdf_path):
                 import base64
@@ -663,7 +663,7 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
                 pages_data = self._process_extracted_data(extracted_data)
                 comments = ""
             
-            # 构建文件信息
+            # Build file information
             filename = os.path.basename(pdf_path) if pdf_path else "unknown.pdf"
             file_info = {
                 "filename": filename,
@@ -678,7 +678,7 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
                 "pdf_data": pdf_data,
                 "pages_data": pages_data,
                 "total_pages": len(pages_data),
-                "review_reason": extracted_data[0].get("review_reason", "需要人工审核") if extracted_data else "需要人工审核",
+                "review_reason": extracted_data[0].get("review_reason", "Needs human review") if extracted_data else "Needs human review",
                 "current_operation_index": doc.get("current_operation_index", 0),
                 "has_draft": has_draft,
                 "draft_saved_at": draft_saved_at,
@@ -689,14 +689,14 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
             return None
     
     def _process_extracted_data(self, extracted_data: List[Dict]) -> List[Dict]:
-        """处理extracted_data，转换为前端期望的格式"""
+        """Process extracted_data and convert to frontend expected format"""
         pages_data = []
         if isinstance(extracted_data, list):
             for page_index, page_info in enumerate(extracted_data):
-                # 获取handwritten_qty2数组用于UOM=CV的替换
+                # Get handwritten_qty2 array for UOM=CV replacement
                 handwritten_qty2 = page_info.get("handwritten_qty2", [])
                 picked_overrides = page_info.get("picked_overrides",[])
-                # 构建页面数据
+                # Build page data
                 page_data = {
                     "page_number": page_index + 1,
                     "TO": page_info.get("TO", {}).get("value", ""),
@@ -705,10 +705,10 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
                     "Items": []
                 }
                 
-                # 处理物料项目
+                # Process material items
                 items = page_info.get("Items", [])
                 for item_index, item in enumerate(items):
-                    # 提取基本信息
+                    # Extract basic information
                     selection=[]
                     item_code = item.get("Item", {}).get("value", "")
                     qty_order = item.get("Qty Order", {}).get("value", 0)
@@ -716,16 +716,16 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
                     uom = item.get("UOM", {}).get("value", "")
                     picked_value = item.get("Picked", {}).get("value")
                     
-                    # 安全转换函数
+                    # Safe conversion functions
                     def safe_to_float(value, default=0.0):
-                        """安全地将值转换为浮点数"""
+                        """Safely convert value to float"""
                         if value is None:
                             return default
                         if isinstance(value, (int, float)):
                             return float(value)
                         if isinstance(value, str):
                             try:
-                                # 移除逗号并尝试转换
+                                # Remove commas and try to convert
                                 return float(value.replace(",", ""))
                             except (ValueError, AttributeError):
                                 logger.warning(f"Cannot convert '{value}' to float, using default {default}")
@@ -733,7 +733,7 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
                         return default
                     
                     def safe_to_int(value, default=0):
-                        """安全地将值转换为整数"""
+                        """Safely convert value to integer"""
                         if value is None:
                             return default
                         if isinstance(value, int):
@@ -742,10 +742,10 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
                             return int(value)
                         if isinstance(value, str):
                             try:
-                                # 尝试先转为浮点数再转为整数
+                                # Try converting to float first, then to integer
                                 return int(float(value.replace(",", "")))
                             except (ValueError, AttributeError):
-                                # 如果包含连字符或其他非数字字符，尝试提取第一个数字
+                                # If contains hyphens or other non-numeric characters, try extracting first number
                                 import re
                                 match = re.search(r'\d+', value)
                                 if match:
@@ -754,10 +754,10 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
                                 return default
                         return default
                     
-                    # 使用安全转换函数
+                    # Use safe conversion functions
                     picked_value = safe_to_float(picked_value, 0.0)
                     selection.append(picked_value)
-                    # 特殊处理：当UOM=CV时，使用handwritten_qty2的值替换Picked值
+                    # Special handling: When UOM=CV, use handwritten_qty2 value to replace Picked value
                     if uom == "CV" and item_index < len(handwritten_qty2):
                         handwritten_data = handwritten_qty2[item_index]
                         if handwritten_data.get("value") is not None:
@@ -795,18 +795,18 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
         return pages_data
 
     async def submit_review(self, submission: Dict[str, Any]) -> Dict[str, Any]:
-        """提交审核结果"""
+        """Submit review results"""
         try:
             task_id = submission["task_id"]
             corrected_pages_data = submission["corrected_pages_data"]
             action = submission["action"]
             comments = submission.get("comments", "")
-            # 使用pandas生成Excel文件，每个section都包含header信息，header需要插入到每个item line前面，并新建一个excel文件
+            # Use pandas to generate Excel file, each section includes header information, header needs to be inserted before each item line, and create a new excel file
             import pandas as pd
             import os
             final_rows=[]
             for page in corrected_pages_data:
-                # 提取页面头部信息，作为基础数据
+                # Extract page header information as base data
                 page_header_info = {
                     "Page Number": page.get("page_number", ""),
                     "TO": page.get("TO", ""),
@@ -814,21 +814,21 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
                     "Ship To": page.get("ShipTo", "")
                 }
 
-                # 遍历当前页中的所有商品明细
-                for item in page.get("Items", []): # 使用.get()确保Items键不存在时不会报错
-                    # 创建一个新行字典，先复制页面头部信息
+                # Iterate through all product details on the current page
+                for item in page.get("Items", []): # Use .get() to ensure no error when Items key doesn't exist
+                    # Create a new row dictionary, first copy page header information
                     row_data = page_header_info.copy()
 
-                    # 然后将当前商品明细的信息添加到同一行中
+                    # Then add current product detail information to the same row
                     row_data["Item"] = item.get("Item", "")
                     row_data["UOM"] = item.get("UOM", "")
                     row_data["Ordered"] = item.get("Ordered", "")
                     row_data["Picked"] = item.get("Picked", "")
 
-                    # 将完整的行数据添加到列表中
+                    # Add complete row data to the list
                     final_rows.append(row_data)
 
-            # 使用pandas DataFrame来创建和保存Excel
+            # Use pandas DataFrame to create and save Excel
             df = pd.DataFrame(final_rows)
             
             # Generate filename in format YYYYMMDD_TaskID_vX.xlsx
@@ -855,7 +855,7 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
             df.to_excel(str(excel_filepath), index=False, sheet_name="ReviewData")
             logger.info(f"Excel file generated for review submission: {excel_filepath}")
             
-            # 构建fixed_data
+            # Build fixed_data
             fixed_data = {
                 "corrected_pages_data": corrected_pages_data,
                 "action": action,
@@ -867,7 +867,7 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
             
             logger.info(f"Saving task {task_id} with excel_file: {fixed_data['excel_file']}")
             
-            # 更新数据库
+            # Update database
             update_result = self.collection.update_one(
                 {"_id": ObjectId(task_id)},
                 {
@@ -910,7 +910,7 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
             }
     
     async def save_draft(self, draft: Dict[str, Any]) -> Dict[str, Any]:
-        """保存审核草稿"""
+        """Save review draft"""
         try:
             task_id = draft["task_id"]
             corrected_pages_data = draft.get("corrected_pages_data", [])
@@ -929,7 +929,7 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
             current_status = task_doc.get("status")
             is_closed = current_status == TaskStatus.CLOSED.value
             
-            # 构建draft_data - 使用本地时间而不是UTC时间
+            # Build draft_data - use local time instead of UTC time
             draft_data = {
                 "corrected_pages_data": corrected_pages_data,
                 "comments": comments,
@@ -958,7 +958,7 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
                     }
                 }
             
-            # 更新数据库
+            # Update database
             update_result = self.collection.update_one(
                 {"_id": ObjectId(task_id)},
                 update_operations
@@ -991,7 +991,7 @@ class DatabaseTaskReviewAPIHandler(TaskReviewAPIHandler):
             }
 
 class TaskReviewAPIFactory:
-    """API处理器工厂类"""
+    """API handler factory class"""
     
     @staticmethod
     def create_handler(mode: APIMode) -> TaskReviewAPIHandler:

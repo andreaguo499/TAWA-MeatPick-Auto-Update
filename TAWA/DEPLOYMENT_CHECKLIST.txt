@@ -1,0 +1,177 @@
+════════════════════════════════════════════════════════════════════════════════
+TAWA Itemitemquick deployment清单
+════════════════════════════════════════════════════════════════════════════════
+
+📦 PreparationPhase（Onoriginal computer）
+════════════════════════════════════════════════════════════════════════════════
+□ ConfirmItemitemrunNormal
+□ backup credentials.json（Important!）
+□ recordCurrentConfiguration（config/config.yml）
+□ 打包整Itemitemfolder（排除.venv, __pycache__, token.json）
+
+💾 copyfilestoNewcomputer
+════════════════════════════════════════════════════════════════════════════════
+□ createItemitemDirectory:For example D:\Projects\TAWA
+□ copy整Itemitem（除了.venv/）
+□ Ensure credentials.json Already copy
+
+🔧 Newcomputersetting（约 15-30 minutes）
+════════════════════════════════════════════════════════════════════════════════
+
+第 1 step:Python Environment
+────────────────────────────────────────────────────────────────────────────────
+□ 安装 Python 3.8+（勾选 "Add to PATH"）
+□ Validate:python --version
+
+Command:
+python --version
+pip --version
+
+第 2 step:create虚拟Environment
+────────────────────────────────────────────────────────────────────────────────
+Command（PowerShell）:
+cd D:\Projects\TAWA
+python -m venv.venv.\.venv\Scripts\Activate.ps1
+
+Ifencountertoexecute策略Error:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+第 3 step:安装依赖
+────────────────────────────────────────────────────────────────────────────────
+Command:
+pip install --upgrade pip
+pip install -r requirements.txt
+python.venv/Scripts/pywin32_postinstall.py -install
+
+Validate:
+pip list
+
+第 4 step:modifyConfiguration File
+────────────────────────────────────────────────────────────────────────────────
+files:config/config.yml
+
+NeedmodifyItemitem:
+1. logging.run_log: "D:/Projects/TAWA/logs/ecq_run_log_backup.csv"
+（改为Newcomputer实际Path）
+
+2. email.to_addrs: "实际recipient@example.com"
+
+3. email.from_addr: "你Gmail@gmail.com"
+
+□ Already modifyAll绝forPath
+□ UpdatedemailConfiguration
+□ Verified YAML 语method
+
+第 5 step:Gmail OAuth 认证
+────────────────────────────────────────────────────────────────────────────────
+Command:
+python test_gmail_integration.py --to 你邮箱@example.com
+
+Step:
+1. 浏览器AutomaticOpen
+2. logged in Google 账Number（MustYestesting用户）
+3. Click"Continue" → "Allows"
+4. 返回终端,看toSuccess消info
+5. checkGenerate token.json
+
+□ 浏览器认证Success
+□ token.json Already Generate
+□ 收totestingemail
+
+第 6 step:Validatepart署
+────────────────────────────────────────────────────────────────────────────────
+Command:
+# testingrun（不execute实际Operations）
+python main.py --dry-run
+
+expectedResult:
+- 无importError
+- Configuration加载Success
+- NormalstartWorkflow
+
+□ Dry-run testingThrough
+□ 无报错information
+
+════════════════════════════════════════════════════════════════════════════════
+✅ FinalValidate清单
+════════════════════════════════════════════════════════════════════════════════
+□ Python 已安装andOn PATH in
+□ 虚拟Environment.venv Created
+□ All依赖包已安装（7main要包）
+□ pywin32 Already Configuration
+□ credentials.json existOn
+□ token.json Already Generate
+□ config.yml PathUpdated
+□ Gmail testingemailSuccess
+□ main程序 dry-run Success
+
+════════════════════════════════════════════════════════════════════════════════
+📝 ImportantfilesLocation
+════════════════════════════════════════════════════════════════════════════════
+credentials.json → Project Root Directory（敏感files,不要分享）
+token.json → Project Root Directory（First认证AfterGenerate）
+config.yml → config/config.yml
+main程序 → main.py Or src/orchestrator_legacy/main.py
+
+════════════════════════════════════════════════════════════════════════════════
+🚨 seeError及解决
+════════════════════════════════════════════════════════════════════════════════
+
+Error 1: 虚拟Environment激活Failed
+解决:Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+Error 2: pywin32 importError
+解决:python.venv/Scripts/pywin32_postinstall.py -install
+
+Error 3: Gmail 认证 "invalid request"
+解决:check Google Cloud Console → OAuth consent screen → testing用户
+
+Error 4: credentials.json not found
+解决:Fromoriginal computercopy, OrRe-create OAuth credentials
+
+Error 5: PathError
+解决:check config.yml inAll绝forPath
+
+════════════════════════════════════════════════════════════════════════════════
+🔄 日常UseCommand
+════════════════════════════════════════════════════════════════════════════════
+
+# Each timeUse前激活虚拟Environment.\.venv\Scripts\Activate.ps1
+
+# runmain程序
+python main.py
+
+# Test Moderun
+python main.py --dry-run
+
+# Re-认证 Gmail（If token through期）
+python reauthenticate_gmail.py
+
+# testingemail发送
+python test_gmail_integration.py
+
+════════════════════════════════════════════════════════════════════════════════
+📚 Detaileddocument档
+════════════════════════════════════════════════════════════════════════════════
+完整part署guide:docs/DEPLOYMENT_GUIDE.md
+Gmail Configuration: docs/GMAIL_SETUP_GUIDE.md
+Quick Start: docs/GMAIL_QUICK_START.md
+PathConfiguration: PATH_CONFIG_SUMMARY.txt
+
+════════════════════════════════════════════════════════════════════════════════
+⏱️ 预计Time
+════════════════════════════════════════════════════════════════════════════════
+filescopy: 5-10 minutes
+Python 安装: 5 minutes
+虚拟Environmentsetting: 2 minutes
+dependency installation: 5-10 minutes
+Configurationmodify: 5 minutes
+Gmail 认证: 3-5 minutes
+testingValidate: 5 minutes
+────────────────────────────────────────────────────────────────────────────────
+Total: 30-45 minutes
+
+════════════════════════════════════════════════════════════════════════════════
+Last Updated:2025-10-15
+════════════════════════════════════════════════════════════════════════════════
+

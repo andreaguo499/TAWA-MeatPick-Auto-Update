@@ -1,0 +1,205 @@
+════════════════════════════════════════════════════════════════════════════════
+Newmachinequick deployment - 5 stepComplete
+════════════════════════════════════════════════════════════════════════════════
+
+⏱️ totalTime:30 minutes | Difficulty:⭐⭐ simple
+
+════════════════════════════════════════════════════════════════════════════════
+
+第 1 step:安装 Python
+────────────────────────────────────────────────────────────────────────────────
+1. 下载:https://www.python.org/downloads/
+2. 安装时勾选:✅ Add Python to PATH
+3. Validate:Open PowerShell, Enter python --version
+
+⏱️ Time:5 minutes
+
+第 2 step:copyItemitemfiles
+────────────────────────────────────────────────────────────────────────────────
+Select inone种方style:
+
+方style A（Recommended）:USB drive/portable hard drive
+original computer → copy整 TAWA folderto USB drive
+Newcomputer → Copy to D:\Projects\TAWA
+
+方style B:Git Warehouse
+git clone <Warehouse地址> D:\Projects\TAWA
+
+⚠️ Important:Ensurehave credentials.json files!
+
+⏱️ Time:5-10 minutes
+
+第 3 step:AutomaticsettingEnvironment（最Important!）
+────────────────────────────────────────────────────────────────────────────────
+Open PowerShell, run:
+
+cd D:\Projects\TAWA.\setup_new_machine.ps1
+
+脚本会Automatic:
+✓ create虚拟Environment (.venv)
+✓ 安装All依赖包
+✓ Configuration pywin32
+✓ createmust要Directory
+✓ checkkeyfiles
+
+Ifencountertoexecute策略Error:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+⏱️ Time:5-10 minutes
+
+第 4 step:modifyConfiguration File
+────────────────────────────────────────────────────────────────────────────────
+编辑files:config\config.yml
+
+Mustmodify内容（onlyhave 3 处）:
+
+1. 第 11 Row, LogPath:
+run_log: "D:/Projects/TAWA/logs/ecq_run_log_backup.csv"
+（改为Newcomputer实际Path）
+
+2. 第 43 Row,recipient邮箱:
+to_addrs: "实际recipient@example.com"
+
+3. 第 45 Row,发件人邮箱:
+from_addr: "你Gmail@gmail.com"
+
+savefiles.
+
+⏱️ Time:3 minutes
+
+第 5 step:Gmail 认证
+────────────────────────────────────────────────────────────────────────────────
+On PowerShell inrun:.\.venv\Scripts\Activate.ps1 # 激活虚拟Environment
+python test_gmail_integration.py --to 你邮箱@example.com
+
+会发生什么:
+1. 浏览器AutomaticOpen
+2. logged in你 Google 账Number
+3. Click"Continue" → "Allows"
+4. 回to终端,看to ✅ Success消info
+5. check邮箱,Should收totestingemail
+
+✅ Complete!
+
+⏱️ Time:3-5 minutes
+
+════════════════════════════════════════════════════════════════════════════════
+Validatepart署Success
+════════════════════════════════════════════════════════════════════════════════
+
+runtesting:
+python main.py --dry-run
+
+Should看to:
+✓ 程序Normalstart
+✓ Configuration加载Success
+✓ 无Errorinformation
+
+IfSuccess → 🎉 part署Complete!CanStartUse
+
+════════════════════════════════════════════════════════════════════════════════
+日常Use
+════════════════════════════════════════════════════════════════════════════════
+
+Each timeUse前:
+cd D:\Projects\TAWA.\.venv\Scripts\Activate.ps1 # 激活虚拟Environment
+
+run程序:
+python main.py # stylerun
+python main.py --dry-run # testingrun（不execute实际Operations）
+
+════════════════════════════════════════════════════════════════════════════════
+encountertoIssue？
+════════════════════════════════════════════════════════════════════════════════
+
+Common Questions快速解决:
+
+Issue 1:虚拟Environment激活Failed
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+Issue 2:credentials.json 不existOn
+Fromoriginal computercopy, OrView GMAIL_OAUTH_SETUP_GUIDE.txt Re-create
+
+Issue 3:Gmail 认证Failed "invalid request"
+NeedOn Google Cloud Console 添加你邮箱为testing用户
+详see:GMAIL_OAUTH_SETUP_GUIDE.txt
+
+Issue 4:依赖包安装Failed
+pip install --upgrade pip
+pip install -r requirements.txt
+
+更multiple帮助:
+Detaileddocument档:docs/DEPLOYMENT_GUIDE.md
+document档索引:DEPLOYMENT_INDEX.md
+
+════════════════════════════════════════════════════════════════════════════════
+filesLocation提醒
+════════════════════════════════════════════════════════════════════════════════
+
+Itemitemstructure:
+D:\Projects\TAWA\
+├── credentials.json ← Gmail OAuth credentials（敏感）
+├── token.json ← 认证AfterGenerate
+├── config/
+│ └── config.yml ← NeedmodifyPath
+├── main.py ← main程序
+├── setup_new_machine.ps1 ← Automaticsetting脚本
+└──.venv/ ← 虚拟Environment（Automaticcreate）
+
+════════════════════════════════════════════════════════════════════════════════
+check清单
+════════════════════════════════════════════════════════════════════════════════
+
+□ Python 已安装（python --version haveOutput）
+□ ItemitemfilesAlready Copy toNewcomputer
+□ credentials.json existOn Project Root Directory
+□ run setup_new_machine.ps1
+□ modify config.yml（3 处Path）
+□ Gmail 认证Success（收totestingemail）
+□ Dry-run testingThrough
+□ 虚拟EnvironmentCanNormal激活
+
+all打勾 → 🎉 part署Success!
+
+════════════════════════════════════════════════════════════════════════════════
+keyCommand速query
+════════════════════════════════════════════════════════════════════════════════
+
+# Automaticsetting（Firstrun）.\setup_new_machine.ps1
+
+# 激活虚拟Environment（Each timeUse前）.\.venv\Scripts\Activate.ps1
+
+# Gmail 认证（FirstOr token through期时）
+python test_gmail_integration.py --to 邮箱@example.com
+
+# testingrun
+python main.py --dry-run
+
+# stylerun
+python main.py
+
+# Re-认证 Gmail
+python reauthenticate_gmail.py
+
+════════════════════════════════════════════════════════════════════════════════
+Next Step
+════════════════════════════════════════════════════════════════════════════════
+
+part署CompleteAfter, Recommendationread:
+1. UseDescription_Automaticization工作流.md - understandhow toUse
+2. FinalFeatureSummary.md - understandFeature细节
+3. Quick Reference.md - 日常Operations参考
+
+════════════════════════════════════════════════════════════════════════════════
+get更multiple帮助
+════════════════════════════════════════════════════════════════════════════════
+
+Detailedpart署guide: docs/DEPLOYMENT_GUIDE.md
+part署document档索引: DEPLOYMENT_INDEX.md
+Gmail 完整Configuration: GMAIL_OAUTH_SETUP_GUIDE.txt
+filestransferguide: FILE_TRANSFER_GUIDE.txt
+
+════════════════════════════════════════════════════════════════════════════════
+Last Updated:2025-10-15
+════════════════════════════════════════════════════════════════════════════════
+

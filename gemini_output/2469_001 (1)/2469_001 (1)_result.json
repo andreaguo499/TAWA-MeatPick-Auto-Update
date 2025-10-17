@@ -16,7 +16,7 @@
       {
         "Line#": {
           "value": "1",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "1320070",
@@ -32,13 +32,13 @@
         },
         "Picked": {
           "value": "69.3",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       },
       {
         "Line#": {
           "value": "2",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "1320550",
@@ -54,13 +54,13 @@
         },
         "Picked": {
           "value": "58.6",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       },
       {
         "Line#": {
           "value": "3",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "1320140",
@@ -76,13 +76,13 @@
         },
         "Picked": {
           "value": "199.54",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       },
       {
         "Line#": {
           "value": "4",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "1316260",
@@ -98,13 +98,13 @@
         },
         "Picked": {
           "value": "66.15",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       },
       {
         "Line#": {
           "value": "5",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "3171880",
@@ -120,13 +120,13 @@
         },
         "Picked": {
           "value": "101.20",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       },
       {
         "Line#": {
           "value": "6",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "1328460",
@@ -142,13 +142,13 @@
         },
         "Picked": {
           "value": "176",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       },
       {
         "Line#": {
           "value": "7",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "3171250",
@@ -164,13 +164,13 @@
         },
         "Picked": {
           "value": "212.70",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       },
       {
         "Line#": {
           "value": "8",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "3171330",
@@ -186,13 +186,13 @@
         },
         "Picked": {
           "value": "237.50",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       },
       {
         "Line#": {
           "value": "9",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "1320221",
@@ -208,13 +208,13 @@
         },
         "Picked": {
           "value": "303.84",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       },
       {
         "Line#": {
           "value": "10",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "1320620",
@@ -230,13 +230,13 @@
         },
         "Picked": {
           "value": "145.09",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       },
       {
         "Line#": {
           "value": "11",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "1320267",
@@ -252,13 +252,13 @@
         },
         "Picked": {
           "value": "97.70",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       },
       {
         "Line#": {
           "value": "12",
-          "confidence": 0.95
+          "confidence": 0.99
         },
         "Item": {
           "value": "1320010",
@@ -274,7 +274,7 @@
         },
         "Picked": {
           "value": "98.5",
-          "confidence": 1.0
+          "confidence": 0.99
         }
       }
     ],
@@ -285,10 +285,10 @@
       },
       {
         "value": 58.6,
-        "confidence": 0.9
+        "confidence": 0.95
       },
       {
-        "value": 199.54,
+        "value": 99.54,
         "confidence": 0.95
       },
       {
@@ -304,10 +304,6 @@
         "confidence": 0.95
       },
       {
-        "value": 176,
-        "confidence": 0.99
-      },
-      {
         "value": 212.7,
         "confidence": 0.95
       },
@@ -321,7 +317,7 @@
       },
       {
         "value": 145.09,
-        "confidence": 0.99
+        "confidence": 0.95
       },
       {
         "value": 97.7,
@@ -335,55 +331,51 @@
     "handwritten_qty2": [
       {
         "value": 1,
-        "confidence": 0.7182610034942627
+        "confidence": 0.6820629835128784
       },
       {
         "value": 1,
-        "confidence": 0.869614839553833
+        "confidence": 0.7823265790939331
       },
       {
         "value": 1,
-        "confidence": 0.7324110269546509
+        "confidence": 0.804670512676239
       },
       {
         "value": 1,
-        "confidence": 0.8784077763557434
+        "confidence": 0.8480255007743835
       },
       {
         "value": 1,
-        "confidence": 0.8850954174995422
+        "confidence": 0.8566425442695618
       },
       {
         "value": 1,
-        "confidence": 0.8870053291320801
+        "confidence": 0.8828467130661011
       },
       {
         "value": 1,
-        "confidence": 0.9125755429267883
+        "confidence": 0.9196937680244446
       },
       {
         "value": 1,
-        "confidence": 0.8469281196594238
+        "confidence": 0.8210880756378174
       },
       {
         "value": 1,
-        "confidence": 0.8434211611747742
+        "confidence": 0.8933339715003967
       },
       {
         "value": 1,
-        "confidence": 0.835586667060852
+        "confidence": 0.9453561902046204
       },
       {
         "value": 1,
-        "confidence": 0.8901994824409485
+        "confidence": 0.9332671165466309
       },
       {
         "value": 1,
-        "confidence": 0.9280274510383606
-      },
-      {
-        "value": 1,
-        "confidence": 0.8987661600112915
+        "confidence": 0.9281690120697021
       }
     ]
   },
@@ -404,7 +396,7 @@
       {
         "Line#": {
           "value": "1",
-          "confidence": 0.99
+          "confidence": 0.85
         },
         "Item": {
           "value": "1310165",
@@ -412,21 +404,21 @@
         },
         "Qty Order": {
           "value": 3.0,
-          "confidence": 0.99
+          "confidence": 1.0
         },
         "UOM": {
           "value": "LB",
-          "confidence": 0.99
+          "confidence": 1.0
         },
         "Picked": {
           "value": "45",
-          "confidence": 0.99
+          "confidence": 0.95
         }
       },
       {
         "Line#": {
           "value": "2",
-          "confidence": 0.99
+          "confidence": 0.85
         },
         "Item": {
           "value": "1330354",
@@ -434,21 +426,21 @@
         },
         "Qty Order": {
           "value": 3.0,
-          "confidence": 0.99
+          "confidence": 1.0
         },
         "UOM": {
           "value": "LB",
-          "confidence": 0.99
+          "confidence": 1.0
         },
         "Picked": {
           "value": "120",
-          "confidence": 0.99
+          "confidence": 0.95
         }
       }
     ],
     "picked_overrides": [
       {
-        "value": 4.5,
+        "value": 45,
         "confidence": 0.95
       },
       {
@@ -459,11 +451,11 @@
     "handwritten_qty2": [
       {
         "value": 1,
-        "confidence": 0.7939445972442627
+        "confidence": 0.8440139889717102
       },
       {
         "value": 1,
-        "confidence": 0.7637637257575989
+        "confidence": 0.7530065774917603
       }
     ]
   }

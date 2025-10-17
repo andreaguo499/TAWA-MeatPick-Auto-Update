@@ -1,180 +1,180 @@
 @echo off
 chcp 65001 >nul
 echo ========================================
-echo    TAWA 部署环境快速检查
+echo    TAWA Deployment Environment Quick Check
 echo ========================================
 echo.
 
 set "ERRORS=0"
 set "WARNINGS=0"
 
-REM 检查 Python
-echo [1/8] 检查 Python...
+REM Check Python
+echo [1/8] Checking Python...
 where python >nul 2>nul
 if %errorlevel% equ 0 (
-    echo ✓ Python 已安装
+    echo ✓ Python installed
     python --version
 ) else (
-    echo ✗ Python 未找到
-    echo   请从 https://www.python.org/downloads/ 下载安装
+    echo ✗ Python not found
+    echo   Download and install from https://www.python.org/downloads/
     set /a ERRORS+=1
 )
 echo.
 
-REM 检查 Node.js
-echo [2/8] 检查 Node.js...
+REM Check Node.js
+echo [2/8] Checking Node.js...
 where node >nul 2>nul
 if %errorlevel% equ 0 (
-    echo ✓ Node.js 已安装
+    echo ✓ Node.js installed
     node --version
 ) else (
-    echo ✗ Node.js 未找到
-    echo   请从 https://nodejs.org/ 下载安装
+    echo ✗ Node.js not found
+    echo   Download and install from https://nodejs.org/
     set /a ERRORS+=1
 )
 echo.
 
-REM 检查 npm
-echo [3/8] 检查 npm...
+REM Check npm
+echo [3/8] Checking npm...
 where npm >nul 2>nul
 if %errorlevel% equ 0 (
-    echo ✓ npm 已安装
+    echo ✓ npm installed
     npm --version
 ) else (
-    echo ✗ npm 未找到
+    echo ✗ npm not found
     set /a ERRORS+=1
 )
 echo.
 
-REM 检查 MongoDB
-echo [4/8] 检查 MongoDB...
+REM Check MongoDB
+echo [4/8] Checking MongoDB...
 where mongosh >nul 2>nul
 if %errorlevel% equ 0 (
-    echo ✓ MongoDB Shell (mongosh) 已安装
+    echo ✓ MongoDB Shell (mongosh) installed
     mongosh --version 2>nul | findstr /C:"version"
 ) else (
     where mongo >nul 2>nul
     if %errorlevel% equ 0 (
-        echo ✓ MongoDB (legacy) 已安装
+        echo ✓ MongoDB (legacy) installed
         mongo --version 2>nul | findstr /C:"version"
     ) else (
-        echo ⚠ MongoDB 未找到
-        echo   如果使用 MongoDB Atlas (云端)，可以忽略此警告
+        echo ⚠ MongoDB not found
+        echo   If using MongoDB Atlas (cloud), this warning can be ignored
         set /a WARNINGS+=1
     )
 )
 echo.
 
-REM 检查 Tesseract
-echo [5/8] 检查 Tesseract OCR...
+REM Check Tesseract
+echo [5/8] Checking Tesseract OCR...
 where tesseract >nul 2>nul
 if %errorlevel% equ 0 (
-    echo ✓ Tesseract OCR 已安装
+    echo ✓ Tesseract OCR installed
     tesseract --version 2>nul | findstr /C:"tesseract"
 ) else (
-    echo ✗ Tesseract OCR 未找到
-    echo   请从 https://github.com/UB-Mannheim/tesseract/wiki 下载安装
+    echo ✗ Tesseract OCR not found
+    echo   Download and install from https://github.com/UB-Mannheim/tesseract/wiki
     set /a ERRORS+=1
 )
 echo.
 
-REM 检查 .env 文件
-echo [6/8] 检查配置文件...
+REM Check .env file
+echo [6/8] Checking configuration files...
 if exist ".env" (
-    echo ✓ .env 配置文件存在
+    echo ✓ .env configuration file exists
     findstr /C:"GOOGLE_API_KEY" .env >nul 2>nul
     if %errorlevel% equ 0 (
-        echo ✓ GOOGLE_API_KEY 配置项存在
+        echo ✓ GOOGLE_API_KEY configuration exists
     ) else (
-        echo ⚠ GOOGLE_API_KEY 配置项缺失
+        echo ⚠ GOOGLE_API_KEY configuration missing
         set /a WARNINGS+=1
     )
     findstr /C:"MONGO_URL" .env >nul 2>nul
     if %errorlevel% equ 0 (
-        echo ✓ MONGO_URL 配置项存在
+        echo ✓ MONGO_URL configuration exists
     ) else (
-        echo ⚠ MONGO_URL 配置项缺失
+        echo ⚠ MONGO_URL configuration missing
         set /a WARNINGS+=1
     )
 ) else (
-    echo ✗ .env 文件不存在
-    echo   请在项目根目录创建 .env 文件
+    echo ✗ .env file does not exist
+    echo   Please create .env file in project root directory
     set /a ERRORS+=1
 )
 echo.
 
-REM 检查项目文件夹
-echo [7/8] 检查项目结构...
+REM Check project folders
+echo [7/8] Checking project structure...
 if exist "api\main.py" (
-    echo ✓ api/main.py 存在
+    echo ✓ api/main.py exists
 ) else (
-    echo ✗ api/main.py 缺失
+    echo ✗ api/main.py missing
     set /a ERRORS+=1
 )
 
 if exist "frontend\package.json" (
-    echo ✓ frontend/package.json 存在
+    echo ✓ frontend/package.json exists
 ) else (
-    echo ✗ frontend/package.json 缺失
+    echo ✗ frontend/package.json missing
     set /a ERRORS+=1
 )
 
 if exist "input_pdfs" (
-    echo ✓ input_pdfs 目录存在
+    echo ✓ input_pdfs directory exists
 ) else (
-    echo ✗ input_pdfs 目录缺失
-    echo   运行: mkdir input_pdfs\processed
+    echo ✗ input_pdfs directory missing
+    echo   Run: mkdir input_pdfs\processed
     set /a ERRORS+=1
 )
 
 if exist "gemini_output" (
-    echo ✓ gemini_output 目录存在
+    echo ✓ gemini_output directory exists
 ) else (
-    echo ⚠ gemini_output 目录缺失
-    echo   运行: mkdir gemini_output
+    echo ⚠ gemini_output directory missing
+    echo   Run: mkdir gemini_output
     set /a WARNINGS+=1
 )
 echo.
 
-REM 检查依赖安装
-echo [8/8] 检查依赖安装状态...
+REM Check dependency installation
+echo [8/8] Checking dependency installation status...
 if exist "frontend\node_modules" (
-    echo ✓ 前端依赖已安装 (node_modules 存在)
+    echo ✓ Frontend dependencies installed (node_modules exists)
 ) else (
-    echo ⚠ 前端依赖未安装
-    echo   运行: cd frontend ^&^& npm install
+    echo ⚠ Frontend dependencies not installed
+    echo   Run: cd frontend ^&^& npm install
     set /a WARNINGS+=1
 )
 echo.
 
-REM 总结
+REM Summary
 echo ========================================
-echo    检查结果摘要
+echo    Check Results Summary
 echo ========================================
 echo.
-echo 错误: %ERRORS% 项
-echo 警告: %WARNINGS% 项
+echo Errors: %ERRORS% item(s)
+echo Warnings: %WARNINGS% item(s)
 echo.
 
 if %ERRORS% equ 0 (
     if %WARNINGS% equ 0 (
-        echo ✓ 所有检查通过！系统已准备就绪。
+        echo ✓ All checks passed! System is ready.
         echo.
-        echo 接下来可以:
-        echo   1. 启动后端: python run_api.py
-        echo   2. 启动前端: cd frontend ^&^& npm start
-        echo   3. 启动识别: python form_recognizer.py
+        echo Next steps:
+        echo   1. Start backend: python run_api.py
+        echo   2. Start frontend: cd frontend ^&^& npm start
+        echo   3. Start recognizer: python form_recognizer.py
     ) else (
-        echo ⚠ 有 %WARNINGS% 个警告，建议检查并解决
+        echo ⚠ %WARNINGS% warning(s) detected, recommend checking and resolving
     )
 ) else (
-    echo ✗ 有 %ERRORS% 个错误，必须解决才能运行系统
+    echo ✗ %ERRORS% error(s) detected, must be resolved before running the system
     echo.
-    echo 详细部署指南请查看:
-    echo   - DEPLOYMENT_GUIDE.md (详细版)
-    echo   - 快速部署步骤.md (快速版)
+    echo For detailed deployment guide, see:
+    echo   - DEPLOYMENT_GUIDE.md (detailed version)
+    echo   - 快速部署步骤.md (quick version)
     echo.
-    echo 或运行更详细的检查:
+    echo Or run more detailed check:
     echo   python check_deployment.py
 )
 

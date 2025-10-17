@@ -169,11 +169,14 @@ def run_loop1_confirm(dataframe: Optional[pd.DataFrame] = None, config: Optional
                         picked_qty=decision["actual_qty"]
                     )
                 elif decision["action"] == "CONFIRM_TORECREATE":
+                    # TORECREATE: Confirm with actual picked quantity (not zero)
+                    # This properly records what was picked before Loop2/Loop3 adjustments
                     result = execute_with_retry(
-                        lt11.confirm_zero,
+                        lt11.confirm_with_diff,
                         to_number=row["to_number"],
                         to_item=row["to_item"],
-                        warehouse=whs_default
+                        warehouse=whs_default,
+                        picked_qty=decision["actual_qty"]
                     )
                 else:
                     raise ValueError(f"Unknown action: {decision['action']}")

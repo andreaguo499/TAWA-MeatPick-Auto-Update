@@ -1,0 +1,242 @@
+================================================================================
+⚠️ IMPORTANT NOTICE: Production Mode Enabled
+⚠️ PRODUCTION MODE ENABLED
+================================================================================
+
+🔴 Dry Run Mode is DISABLED
+🔴 System will now execute REAL SAP operations
+
+================================================================================
+Current Configuration Status
+================================================================================
+
+config/config.yml:
+```yaml
+guards:
+  dry_run: false  ← Production mode (Real SAP operations)
+```
+
+================================================================================
+⚠️ What This Means
+================================================================================
+
+When running any of the following commands, the system will execute REAL SAP operations:
+
+```bash
+python run_tawa.py
+```
+
+Or
+
+```bash
+python -m src.orchestrator_legacy.main
+```
+
+Or
+
+```bash
+python main.py
+```
+
+All these commands will now:
+✓ Connect to the REAL SAP system
+✓ Execute REAL LT11 confirmations
+✓ Execute REAL LT21 queries
+✓ Execute REAL LT03 TO creations
+✓ Execute REAL LT23 exports
+✓ Execute REAL VL02N adjustments
+✓ Modify data in the SAP database
+
+================================================================================
+🛡️ Safety Checklist (Must confirm before running)
+================================================================================
+
+Before running in production mode, please confirm:
+
+□ SAP GUI is running and logged into the correct system
+□ Logged into the correct environment (ECQ or PRD)
+□ You have permissions to execute all required T-codes (LT11, LT21, LT03, LT23, VL02N)
+□ Input data has been validated and confirmed
+□ Original Excel/CSV files have been backed up
+□ You understand this operation will modify SAP data
+□ You are prepared to handle potential errors
+□ You know how to view logs and reports
+
+================================================================================
+📋 Run Commands (Production Mode)
+================================================================================
+
+Complete flow (default):
+```bash
+cd D:\File\AI\TAWA
+python run_tawa.py
+```
+
+Specify input file:
+```bash
+python run_tawa.py --input "data/inbox/xxx.xlsm"
+```
+
+Specify environment:
+```bash
+python run_tawa.py --env PRD
+```
+
+================================================================================
+🔄 How to Re-enable Test Mode
+================================================================================
+
+If you need to re-enable test mode (dry run), there are two methods:
+
+Method 1: Modify configuration file
+-------------------
+Edit config/config.yml:
+```yaml
+guards:
+  dry_run: true  # Change back to true
+```
+
+Method 2: Command line parameter (temporary)
+-------------------
+Use --dry-run parameter:
+```bash
+python run_tawa.py --dry-run
+```
+
+Note: Command line parameters override configuration file settings
+
+================================================================================
+📊 Data Modification Locations
+================================================================================
+
+After running in production mode, the following files will be modified:
+
+Local files:
+D:\File\AI\TAWA\data\inbox\OCR_for_Picking_New.csv
+  - Item column (Loop1)
+  - Operation column (Loop1)
+  - Transfer Order Number column (Loop3)
+  - Transfer order item column (Loop3)
+
+SAP Database:
+  - TO confirmation status (LT11)
+  - Newly created TOs (LT03)
+  - Delivery document quantities (VL02N)
+  - Goods movement records (PGI)
+
+Log files:
+  - logs/ecq_run_log.csv
+  - reports/ecq_sap_status.json
+
+================================================================================
+⚠️ Error Handling
+================================================================================
+
+If errors occur during execution:
+
+1. Stop execution immediately (if possible)
+2. Review console output
+3. Check log file: logs/ecq_run_log.csv
+4. Check exception report: reports/ecq/Exception_Report_*.xlsx
+5. Confirm data status in SAP
+6. Decide if rollback is needed based on logs
+
+Important: Some SAP operations may not be automatically reversible and require manual handling!
+
+================================================================================
+📞 Emergency Situations
+================================================================================
+
+If a serious error occurs:
+
+1. Press Ctrl+C to stop the program
+2. Do not repeat the same command
+3. Check operations already executed in SAP
+4. Review detailed logs to understand the problem
+5. Contact SAP administrator for assistance if necessary
+
+================================================================================
+✅ Best Practices
+================================================================================
+
+When using production mode for the first time:
+
+1. Test with small batches of data
+   - Use Excel files with small amounts of data
+   - Include only 1-2 TOs or OBs
+
+2. Monitor the entire process carefully
+   - Watch console output
+   - Check results of each step
+   - Verify data in SAP
+
+3. Validate results
+   - Check CSV file updates
+   - Confirm data correctness in SAP
+   - Review generated reports
+
+4. Only process large batches after confirming everything is correct
+
+================================================================================
+📝 Logs and Reports
+================================================================================
+
+After execution, please check:
+
+Run Log:
+logs/ecq_run_log.csv
+  - Records detailed information of each operation
+  - Contains both successful and failed records
+  - Shows retry counts
+
+Status Report:
+reports/ecq_sap_status.json
+  - Current processing status
+  - Success/failure statistics
+
+Exception Report:
+reports/ecq/Exception_Report_YYYYMMDD.xlsx
+  - Detailed exception information
+  - Error codes and messages
+  - List of failed TOs
+
+Email Notification:
+  - Automatically sent to configured recipients
+  - Contains processing summary
+  - Detailed report attached
+
+================================================================================
+🎯 Checkpoint Mechanism
+================================================================================
+
+The system includes checkpoint mechanism:
+
+- Successfully processed items are recorded in state/ecq_checkpoints.json
+- If the program is interrupted, it will skip already successful items when rerun
+- Only processes incomplete or failed items
+- Avoids duplicate operations
+
+To reprocess all items:
+Delete or rename the state/ecq_checkpoints.json file
+
+================================================================================
+⚠️ Final Reminder
+================================================================================
+
+🔴 Production mode is ENABLED
+🔴 All operations will affect REAL SAP data
+🔴 Please run carefully and ensure data is correct
+🔴 Recommended to start with small batches when using for the first time
+🔴 Be ready to handle potential issues
+
+If uncertain, you can:
+1. Change back to test mode first (dry_run: true)
+2. Use --dry-run parameter for temporary testing
+3. Consult SAP administrator or experienced users
+
+================================================================================
+Configuration Update Time: 2025-10-15
+Current Mode: 🔴 PRODUCTION (Production Mode)
+Dry Run: ❌ DISABLED (Disabled)
+================================================================================
+

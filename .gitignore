@@ -1,15 +1,26 @@
+# Virtual Environments
 TAWAenv/
+venv/
+env/
+ENV/
+Lib/
+Scripts/
+Include/
+pyvenv.cfg
+docs/Lib/
+docs/Scripts/
+docs/Include/
+
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDEs
 .vscode/
-data/inbox/
-TAWAenv/
-__pycache__/
-*.pyc
-.vscode/
-data/inbox/
-TAWAenv/
-__pycache__/
-*.pyc
-.vscode/
+.idea/
+
+# Project specific
 data/inbox/

@@ -341,8 +341,12 @@ class TAWAOrchestrator:
             # Remove leading zeros from TO (first 3 zeros)
             out["TO"] = df["TO"].astype(str).str.replace(r"^000", "", regex=True)
             
-            # Generate TO item sequence (increment per TO group)
-            out["TO item"] = (df.groupby("TO", dropna=False).cumcount() + 1).astype("string")
+            # CRITICAL: TO item must ONLY be filled by LT12 query in preprocessing
+            # NEVER use sequence numbers as TO item - this is incorrect!
+            out["TO item"] = ""  # Leave empty - will be filled by LT12 in preprocessing
+            
+            # Optional: Generate row sequence for tracking purposes (separate from TO item)
+            out["Row Sequence"] = (df.groupby("TO", dropna=False).cumcount() + 1).astype("string")
             
             # Clean OB: remove non-digits and ensure it's 9-digit number starting with 8
             out["OB"] = df["OB"].astype(str).str.replace(r"[^\d]", "", regex=True)
@@ -357,9 +361,30 @@ class TAWAOrchestrator:
             out["Ordered"] = df["Ordered"]
             out["Picked"] = df["Picked"]
             
-            # Add new empty columns
-            out["Operation"] = ""
-            out["Dif"] = ""
+            # Calculate Operation Code based on Picked vs Ordered comparison
+            # Logic:
+            # - Picked = Ordered → POST (Normal confirmation)
+            # - Picked < Ordered → POSTWITHDIF (Short pick confirmation)
+            # - Picked > Ordered → TORECREATE (Over pick - requires TO recreation)
+            ordered_num = pd.to_numeric(df["Ordered"], errors='coerce').fillna(0)
+            picked_num = pd.to_numeric(df["Picked"], errors='coerce').fillna(0)
+            
+            operation_codes = []
+            for o, p in zip(ordered_num, picked_num):
+                if p == o:
+                    operation_codes.append("POST")
+                elif p < o:
+                    operation_codes.append("POSTWITHDIF")
+                else:  # p > o
+                    operation_codes.append("TORECREATE")
+            
+            out["Operation"] = operation_codes
+            
+            # Calculate initial Dif (Ordered - Picked)
+            # Note: For TORECREATE cases, this will be updated during VL02N processing
+            # if picked quantity exceeds available inventory
+            out["Dif"] = ordered_num - picked_num
+            
             out["Transfer Order Number"] = ""
             out["Transfer order item"] = ""
             
@@ -569,17 +594,36 @@ class TAWAOrchestrator:
             else:
                 print(f"  [ERROR] No Item data returned from SAP")
         
-        # 2) Calculate operation
-        print("Calculating operation types...")
+        # 2) Calculate operation and Dif column
+        print("Calculating operation types and Dif column...")
         for i, row in df.iterrows():
             p, o = self._to_dec(row[picked_col]), self._to_dec(row[ordered_col])
+            to_item = str(row[to_item_col]).strip()
+            
+            # Calculate Dif column (Ordered - Picked)
+            if p is not None and o is not None:
+                dif_value = o - p
+                df.at[i, "Dif"] = str(dif_value)
+            else:
+                df.at[i, "Dif"] = ""
+            
+            # Calculate operation with enhanced NO_STOCK logic
             if p is None or o is None:
                 df.at[i, op_col] = "INVALID"
+            elif p == 0:
+                # True no stock: picked = 0
+                df.at[i, op_col] = "NO_STOCK"
+            elif not to_item or to_item == "":
+                # TO item not found in SAP, but CSV has picked quantity
+                df.at[i, op_col] = "NO_STOCK"
+                print(f"  [DEBUG] Row {i}: Article {row[ob_item_col]} marked as NO_STOCK (TO item not found in SAP)")
             elif p == o:
                 df.at[i, op_col] = "POST"
-            elif p > o:
+            elif p < o:
+                # Short pick: picked < ordered, confirm with difference
                 df.at[i, op_col] = "POSTWITHDIF"
             else:
+                # Over pick: picked > ordered, confirm with 0 and mark for TO recreation
                 df.at[i, op_col] = "TORECREATE"
         
         # 3) Execute LT11 operations
@@ -601,7 +645,9 @@ class TAWAOrchestrator:
             elif op == "POSTWITHDIF":
                 ok, code, text = self._lt11_post_with_diff(to_num, to_item, p, o)
             elif op == "TORECREATE":
-                ok, code, text = self._mark_to_recreate(to_num, to_item)
+                # TORECREATE: Confirm with actual picked quantity (not zero)
+                # This properly records what was picked before Loop2/Loop3 adjustments
+                ok, code, text = self._lt11_post_with_diff(to_num, to_item, p, o)
             else:
                 skip += 1
                 continue
@@ -665,8 +711,21 @@ class TAWAOrchestrator:
         df[COL_PICKED] = df[COL_PICKED].apply(to_float)
         df[COL_ORDERED] = df[COL_ORDERED].apply(to_float)
         
-        # Create aggregation key and sort
-        df["OBItemKey"] = df[COL_OB].astype(str) + df[COL_ITEM].astype(str)
+        # Create smart aggregation key:
+        # ⚠️ IMPORTANT: Don't aggregate rows where Item is empty!
+        # - If Item is empty: use OB+Article (keeps each article separate)
+        # - If Item has value: use OB+Item (standard aggregation)
+        def create_agg_key(row):
+            ob = str(row[COL_OB]).strip()
+            item = str(row[COL_ITEM]).strip()
+            article = str(row.get("Article", "")).strip()
+            
+            if not item:  # Item is empty - DON'T aggregate, keep rows separate
+                return f"{ob}_ARTICLE_{article}"
+            else:  # Item has value - aggregate normally by OB+Item
+                return f"{ob}_ITEM_{item}"
+        
+        df["OBItemKey"] = df.apply(create_agg_key, axis=1)
         df = df.sort_values(by=["OBItemKey"], kind="mergesort")
         
         # Aggregate Picked quantities
@@ -689,6 +748,12 @@ class TAWAOrchestrator:
         # Update with aggregated values
         rep[COL_PICKED] = rep["Picked_sum"]
         rep[COL_OP] = rep["Operation_merged"]
+        
+        # Recalculate Dif column after aggregation
+        print("Recalculating Dif column after aggregation...")
+        rep[COL_DIF] = pd.to_numeric(rep[COL_ORDERED], errors='coerce') - pd.to_numeric(rep[COL_PICKED], errors='coerce')
+        rep[COL_DIF] = rep[COL_DIF].astype(str)
+        print(f"[DEBUG] Dif column recalculated. Sample values: {rep[COL_DIF].head().tolist()}")
         
         # Clean up temporary columns
         rep = rep.drop(columns=["Picked_sum", "Operation_merged", "OBItemKey"], errors="ignore")
@@ -1059,6 +1124,35 @@ class TAWAOrchestrator:
         else:
             print(f"\n[INFO] Input is CSV file, skipping preprocessing")
             print(f"[INFO] Processing location: {self.input_csv}")
+        
+        # Check if TO items need to be filled from LT12
+        print(f"\n{'='*60}")
+        print("PRE-LOOP1: Checking TO item column")
+        print(f"{'='*60}")
+        
+        import pandas as pd
+        df_check = pd.read_csv(self.input_csv, dtype=str, keep_default_na=False)
+        to_items_filled = (df_check['TO item'].str.strip() != '').sum()
+        total_rows = len(df_check)
+        
+        if to_items_filled > 0:
+            # TO items already exist - skip LT12 query (confirmed TOs can't reopen)
+            print(f"[INFO] TO items already filled: {to_items_filled}/{total_rows} rows")
+            print(f"[INFO] Skipping LT12 query (confirmed TOs cannot reopen in LT12)")
+            print(f"[OK] Using existing TO item values from CSV")
+        else:
+            # TO items are empty - MUST fill from LT12
+            print(f"[WARNING] TO items are empty: 0/{total_rows} rows")
+            print(f"[INFO] Querying SAP LT12 to fill TO items...")
+            
+            from src.orchestrator_legacy.preprocess_csv import fill_to_items_from_sap
+            lgnum = self.config.get('warehouse_default', 'SC1')
+            
+            if not fill_to_items_from_sap(csv_path=self.input_csv, lgnum=lgnum):
+                print("[ERROR] Failed to fill TO items from LT12, cannot continue")
+                return {"total": 0, "success": 0, "failed": 1, "skipped": 0}
+            
+            print(f"[OK] TO items successfully filled from LT12")
         
         # Check SAP session availability
         if not self.dry_run:

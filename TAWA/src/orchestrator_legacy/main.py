@@ -4,10 +4,10 @@ import argparse
 import pandas as pd
 from pathlib import Path
 from datetime import datetime
-from utils.io import load_yaml, read_input_df, rename_columns, append_run_log
-from utils.gmail_email import send_email_gmail
-from rules.decision_model import decide_initial_to_confirmation
-from services import lt11
+from src.utils.io import load_yaml, read_input_df, rename_columns, append_run_log
+from src.utils.gmail_email import send_email_gmail
+from src.rules.decision_model import decide_initial_to_confirmation
+from src.services import lt11
 
 # Optional Outlook import (for backward compatibility)
 try:
@@ -547,6 +547,31 @@ def main():
     # Print effective configuration
     print_effective_config(effective_cfg, args)
     
+    # PRE-PROCESSING: Fill TO items and calculate Dif column
+    if effective_cfg.get("run_preprocessing", True):
+        print("\n" + "="*80)
+        print("PRE-PROCESSING PHASE")
+        print("="*80)
+        try:
+            from src.orchestrator_legacy.preprocess_csv import preprocess_csv
+            csv_backup_path = effective_cfg.get("data", {}).get("inbox_csv_backup", 
+                                                               "data/inbox/OCR_for_Picking_New.csv")
+            lgnum = effective_cfg.get("warehouse_default", "SC1")
+            
+            # Run preprocessing
+            preprocess_csv(
+                csv_path=csv_backup_path,
+                lgnum=lgnum,
+                fill_to_items=True,
+                calc_dif=True
+            )
+            print("✓ Pre-processing completed successfully")
+        except Exception as e:
+            print(f"⚠ Pre-processing failed: {e}")
+            import traceback
+            traceback.print_exc()
+            print("⚠ Continuing with main processing...")
+    
     # Setup checkpoint file path
     checkpoint_file = effective_cfg.get("checkpoint_file", "state/checkpoints.json")
     checkpoints = load_checkpoints(checkpoint_file)
@@ -855,6 +880,28 @@ TAWA Automation System
     except Exception as e:
         print(f"[ERROR] Failed to send notification email: {e}")
         print("[INFO] Processing completed but notification failed")
+    
+    # POST-PROCESSING: Write Operation results back to CSV
+    if effective_cfg.get("run_postprocessing", True):
+        print("\n" + "="*80)
+        print("POST-PROCESSING PHASE")
+        print("="*80)
+        try:
+            from src.orchestrator_legacy.postprocess_csv import postprocess_csv
+            csv_backup_path = effective_cfg.get("data", {}).get("inbox_csv_backup", 
+                                                               "data/inbox/OCR_for_Picking_New.csv")
+            
+            # Run postprocessing
+            postprocess_csv(
+                csv_path=csv_backup_path,
+                runlog_path=run_log_path,
+                summarize=effective_cfg.get("create_summary", True)
+            )
+            print("✓ Post-processing completed successfully")
+        except Exception as e:
+            print(f"⚠ Post-processing failed: {e}")
+            import traceback
+            traceback.print_exc()
 
 
 if __name__ == "__main__":

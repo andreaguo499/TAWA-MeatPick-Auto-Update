@@ -14,7 +14,9 @@ logging:
 
 # 兼容性配置（保持向后兼容）
 excel:
-  input_path: "data/inbox/OCR for Picking New.xlsm"  # 我会把文件放进去
+  # 完整流程：如果是 Excel 文件，会自动转换为 CSV 并在 OCR_for_Picking_New.csv 上处理
+  # 简化流程：直接使用 CSV 文件
+  input_path: "data/inbox/OCR for Picking New.xlsm"  # 可以是 Excel 或 CSV，系统会自动处理
   ls26_export_path: ""  # LS26导出文件路径，为空则跳过Phase 0
 
 # SAP交易码配置
@@ -24,11 +26,17 @@ tcode_confirm: "LT11"  # 默认使用LT11进行TO确认
 # LT12: 批量TO确认，不支持逐行控制
 
 guards:
-  dry_run: false  # 设置为false时连接真实SAP进行实际处理
+  dry_run: false  # 设置为false时连接真实SAP进行实际处理（生产模式）
   force_vl02n: false  # 设置为true时强制进入VL02N，跳过UOM预验证
+  # dry_run: true  # 注释掉，使用真实SAP
 
 # 改进的VL02N处理选项
 run_improved_vl02n: false  # 设置为true时运行改进的VL02N处理逻辑
+
+# 数据处理选项
+run_preprocessing: true  # 设置为true时运行预处理（填充TO item、计算Dif列）
+run_postprocessing: true  # 设置为true时运行后处理（写入Operation列到CSV）
+create_summary: true  # 设置为true时创建汇总文件（按OB和Item分组）
 
 # 路径配置
 paths:

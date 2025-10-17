@@ -1,0 +1,319 @@
+════════════════════════════════════════════════════════════════════════════════
+Gmail OAuth2 credentialsConfigurationcomplete guide
+════════════════════════════════════════════════════════════════════════════════
+
+Iforiginal computerhave credentials.json → skip directlyto【quick solution】
+IfNeedRe-create → According to【Complete Flow】Operations
+
+════════════════════════════════════════════════════════════════════════════════
+quick solution:复用nowhavecredentials
+════════════════════════════════════════════════════════════════════════════════
+
+Step 1:copyfiles
+────────────────────────────────────────────────────────────────────────────────
+Fromoriginal computercopyFollowingfilestoNewcomputerProject Root Directory:
+
+original computerPath:D:\File\AI\TAWA\credentials.json
+NewcomputerPath:D:\Projects\TAWA\credentials.json
+
+⚠️ Note:不要copy token.json（会OnNewcomputerRe-Generate）
+
+Step 2:First认证
+────────────────────────────────────────────────────────────────────────────────
+OnNewcomputer上run:
+
+python test_gmail_integration.py --to 你邮箱@example.com
+
+会Automatic发生:
+1. 浏览器AutomaticOpen Google logged inpage
+2. logged in你 Google 账Number
+3. 看to授权page面,Click"Allows"
+4. 浏览器显示"认证Success",CanClose
+5. 终端显示Success消info
+6. AutomaticGenerate token.json files
+
+✅ Complete!CanStartUse
+
+════════════════════════════════════════════════════════════════════════════════
+Complete Flow:createNew OAuth credentials
+════════════════════════════════════════════════════════════════════════════════
+
+⏱️ 预计Time:10-15 minutes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第onepart分:create Google Cloud Itemitem
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. 访问 Google Cloud Console
+🔗 https://console.cloud.google.com
+
+2. createNewItemitem
+┌─────────────────────────────────────────────────────────────────────┐
+│ a) Click左上角ItemitemSelect器（CurrentItemitem名旁边下拉箭头） │
+│ b) Click"NewcreateItemitem"（右上角） │
+│ c) Itemitem名称:TAWA-Email-Integration（Or任意名称） │
+│ d) Location:KeepDefault（无group织） │
+│ e) Click"create" │
+│ f) 等待几秒clock,ItemitemcreateComplete │
+└─────────────────────────────────────────────────────────────────────┘
+
+3. SelectNewly createdItemitem
+ClickItemitemSelect器,Select刚createItemitem
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第二part分:Enabled Gmail API
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Enter API 库
+左侧菜单 → APIs & Services → Library
+
+2. 搜索andEnabled Gmail API
+┌─────────────────────────────────────────────────────────────────────┐
+│ a) On搜索框Enter:Gmail API │
+│ b) Click搜索Resultin"Gmail API" │
+│ c) Click"Enabled"（ENABLE） │
+│ d) 等待EnabledComplete（几秒clock） │
+└─────────────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第三part分:Configuration OAuth 同意屏幕
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Enter OAuth 同意屏幕
+左侧菜单 → APIs & Services → OAuth consent screen
+
+2. Select用户类型
+┌─────────────────────────────────────────────────────────────────────┐
+│ ● External（外part） │
+│ ○ Internal（internal - Only适用于 Google Workspace 用户） │
+│ │
+│ Select External, Click"create" │
+└─────────────────────────────────────────────────────────────────────┘
+
+3. 填写applyinformation（第 1 page）
+┌─────────────────────────────────────────────────────────────────────┐
+│ App name: TAWA Email Integration │
+│ User support email: 你邮箱@gmail.com │
+│ App logo: （Optional, Skip） │
+│ Application home page: （Optional, Skip） │
+│ Application privacy policy: （Optional, Skip） │
+│ Application terms of service: （Optional, Skip） │
+│ Authorized domains: （Optional, Skip） │
+│ Developer contact: 你邮箱@gmail.com │
+│ │
+│ Click"saveandContinue" │
+└─────────────────────────────────────────────────────────────────────┘
+
+4. 添加 Scopes（第 2 page）
+┌─────────────────────────────────────────────────────────────────────┐
+│ a) Click"ADD OR REMOVE SCOPES" │
+│ │
+│ b) On弹出窗entryin,勾选Followingtwo范围: │
+│ ✓.../auth/gmail.modify │
+│ ✓.../auth/gmail.send │
+│ │
+│ Or者On"Manual添加范围"in粘贴: │
+│ https://www.googleapis.com/auth/gmail.modify │
+│ https://www.googleapis.com/auth/gmail.send │
+│ │
+│ c) Click"Update" │
+│ d) Click"saveandContinue" │
+└─────────────────────────────────────────────────────────────────────┘
+
+5. 添加testing用户（第 3 page）⭐ Important!
+┌─────────────────────────────────────────────────────────────────────┐
+│ a) Click"+ ADD USERS" │
+│ b) Enter你 Gmail 邮箱地址（write用于send email账Number） │
+│ For example:your.email@gmail.com │
+│ c) Click"添加" │
+│ d) Click"saveandContinue" │
+│ │
+│ ⚠️ onlyhave添加为testing用户账Numberthen能Complete OAuth 认证! │
+└─────────────────────────────────────────────────────────────────────┘
+
+6. 摘要page面
+checkinformation, Click"返回console"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第四part分:create OAuth 客户端 ID
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Enter凭datapage面
+左侧菜单 → APIs & Services → Credentials
+
+2. create凭data
+┌─────────────────────────────────────────────────────────────────────┐
+│ a) Click顶part"+ CREATE CREDENTIALS" │
+│ b) Select"OAuth client ID" │
+└─────────────────────────────────────────────────────────────────────┘
+
+3. Configuration OAuth 客户端
+┌─────────────────────────────────────────────────────────────────────┐
+│ Application type: Desktop app ⭐ MustSelectthis! │
+│ Name: TAWA Desktop Client │
+│ │
+│ Click"create" │
+└─────────────────────────────────────────────────────────────────────┘
+
+4. 下载凭data
+┌─────────────────────────────────────────────────────────────────────┐
+│ a) 弹出窗entry显示"OAuth client created" │
+│ b) Click"DOWNLOAD JSON"下载by钮 │
+│ c) files会save为:client_secret_xxxxx.json │
+│ │
+│ d) write下载files重命名为:credentials.json │
+│ e) Move toProject Root Directory:D:\Projects\TAWA\credentials.json │
+└─────────────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第五part分:First认证
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. run认证脚本
+┌─────────────────────────────────────────────────────────────────────┐
+│ # OnItemitemDirectoryinrun（Ensure虚拟Environment已激活） │
+│ python test_gmail_integration.py --to your.email@example.com │
+└─────────────────────────────────────────────────────────────────────┘
+
+2. Complete浏览器认证
+┌─────────────────────────────────────────────────────────────────────┐
+│ a) 浏览器AutomaticOpen Google logged inpage │
+│ b) logged in你添加为testing用户 Google 账Number │
+│ c) 看toWarning"Google hasn't verified this app" │
+│ → Click"Continue"（Continue） │
+│ d) 授权page面,勾选twopermission │
+│ → Click"Continue"Or"Allows"（Allow） │
+│ e) 看to"The authentication flow has completed" │
+│ → CanClose浏览器 │
+└─────────────────────────────────────────────────────────────────────┘
+
+3. ValidateResult
+┌─────────────────────────────────────────────────────────────────────┐
+│ 终端Should显示: │
+│ ✅ Gmail authentication successful │
+│ ✅ Test email sent successfully │
+│ │
+│ ItemitemDirectoryinGenerate了:token.json │
+└─────────────────────────────────────────────────────────────────────┘
+
+✅ Complete!CanStartUse Gmail Feature
+
+════════════════════════════════════════════════════════════════════════════════ seeError Solution
+════════════════════════════════════════════════════════════════════════════════
+
+Error 1: "This app's request is invalid"
+────────────────────────────────────────────────────────────────────────────────
+原因:not添加testing用户
+解决:
+1. 返回 Google Cloud Console
+2. APIs & Services → OAuth consent screen
+3. findto"Test users"part分,Click"ADD USERS"
+4. 添加你邮箱
+5. Delete token.json（IfexistOn）
+6. Re-run认证脚本
+
+Error 2: "redirect_uri_mismatch"
+────────────────────────────────────────────────────────────────────────────────
+原因:OAuth 客户端类型Error
+解决:
+1. EnsurecreateYes"Desktop app"类型,不Yes"Web application"
+2. If选错了,Deletethis客户端,Re-create
+
+Error 3: "credentials.json not found"
+────────────────────────────────────────────────────────────────────────────────
+原因:filesPath不forOrnot下载
+解决:
+1. checkfilesYesNoOnProject Root Directory
+2. files名MustYes credentials.json（不能Yes client_secret_xxx.json）
+3. Use绝forPathcheck:dir D:\Projects\TAWA\credentials.json
+
+Error 4: "Access blocked: Authorization Error"
+────────────────────────────────────────────────────────────────────────────────
+原因:Scopes Not correct添加
+解决:
+1. Google Cloud Console → OAuth consent screen
+2. Click"EDIT APP"
+3. Enter Scopes page面
+4. Ensure添加了 gmail.modify And gmail.send
+5. saveAfterRetry
+
+Error 5: "Token has been expired or revoked"
+────────────────────────────────────────────────────────────────────────────────
+原因:令牌失效
+解决:
+1. Delete token.json
+2. Re-run认证:python reauthenticate_gmail.py
+
+Error 6: 浏览器noAutomaticOpen
+────────────────────────────────────────────────────────────────────────────────
+解决:
+1. View终端in URL
+2. Manualcopy URL to浏览器inOpen
+3. Complete认证Workflow
+
+════════════════════════════════════════════════════════════════════════════════
+safeImportant Notes
+════════════════════════════════════════════════════════════════════════════════
+
+🔒 credentialsfiles保护
+────────────────────────────────────────────────────────────────────────────────
+✅ Already On.gitignore in排除:
+- credentials.json
+- token.json
+
+⚠️ 不要:
+- 不要提交to Git Warehouse
+- 不要分享给他人
+- 不要上传to公total服务
+- 不要Throughemail发送
+
+✅ Can:
+- OnSamegroup织内受信任computer间copy
+- encryptedbackuptosafeLocation
+
+🔄 令牌刷New
+────────────────────────────────────────────────────────────────────────────────
+- token.json 会Automatic刷New,无needManualOperations
+- If出Issue, DeleteAfterRe-认证that is ════════════════════════════════════════════════════════════════════════════════
+Validate清单
+════════════════════════════════════════════════════════════════════════════════
+
+Google Cloud Console Configuration:
+□ create NewItemitem
+□ Enabled Gmail API
+□ Configuration OAuth 同意屏幕（External）
+□ 添加了 Scopes（gmail.modify, gmail.send）
+□ 添加了testing用户
+□ create OAuth 客户端 ID（Desktop app）
+□ 下载了 credentials.json
+
+本地Configuration:
+□ credentials.json OnProject Root Directory
+□ run test_gmail_integration.py
+□ Complete了浏览器认证
+□ Generate token.json
+□ 收to testingemail
+
+════════════════════════════════════════════════════════════════════════════════
+参考资源
+════════════════════════════════════════════════════════════════════════════════
+
+Google 官方document档:
+🔗 https://developers.google.com/gmail/api/quickstart/python
+🔗 https://console.cloud.google.com/
+
+Itemitemdocument档:
+📄 docs/DEPLOYMENT_GUIDE.md - 完整part署guide
+📄 DEPLOYMENT_CHECKLIST.txt - deployment checklist
+📄 GMAIL_QUICK_REFERENCE.txt - Gmail Quick Reference
+
+Re-认证:
+python reauthenticate_gmail.py
+
+testingemail:
+python test_gmail_integration.py --to your@email.com
+
+════════════════════════════════════════════════════════════════════════════════
+Last Updated:2025-10-15
+════════════════════════════════════════════════════════════════════════════════
+

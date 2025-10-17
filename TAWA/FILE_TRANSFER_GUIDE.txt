@@ -1,0 +1,431 @@
+════════════════════════════════════════════════════════════════════════════════
+Itemitemfilestransferguide
+════════════════════════════════════════════════════════════════════════════════
+
+this guideDescriptionhow towrite TAWA ItemitemFromonecomputersafely transfermove to另onecomputer
+
+════════════════════════════════════════════════════════════════════════════════
+methodSelect
+════════════════════════════════════════════════════════════════════════════════
+
+┌──────────────┬────────────┬──────────┬────────────┬────────────────────┐
+│ method │ Speed │ Difficulty │ Security │ Applicable Scenarios │
+├──────────────┼────────────┼──────────┼────────────┼────────────────────┤
+│ Git Warehouse │ ⭐⭐⭐ │ simple │ ⭐⭐⭐⭐ │ Recommended,long-term maintenance │
+│ USB drive/portable hard drive │ ⭐⭐⭐⭐⭐ │ simplest │ ⭐⭐⭐ │ same office/home │
+│ network share │ ⭐⭐⭐⭐ │ simple │ ⭐⭐⭐⭐ │ Within same network │
+│ compress and package │ ⭐⭐⭐ │ simple │ ⭐⭐⭐ │ network transfer/email attachment │
+│ OneDrive │ ⭐⭐⭐ │ simple │ ⭐⭐⭐⭐⭐ │ 云同step │
+└──────────────┴────────────┴──────────┴────────────┴────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+method 1: Git Warehouse（Recommended）
+════════════════════════════════════════════════════════════════════════════════
+
+Advantages:
+✓ Version control,traceable history
+✓ Automatically excludeunnecessaryfiles（.gitignore）
+✓ multiplecomputer同step
+✓ team collaboration friendly
+
+缺点:
+✗ Needinitialsetting
+✗ 不能Contains敏感files（credentials.json）
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step（original computer）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. initialization Git Warehouse（If还no）
+┌─────────────────────────────────────────────────────────────────────┐
+│ cd D:\File\AI\TAWA │
+│ git init │
+│ git add. │
+│ git commit -m "Initial commit" │
+└─────────────────────────────────────────────────────────────────────┘
+
+2. create远程Warehouse（Selectone）
+
+Option A: GitHub
+┌─────────────────────────────────────────────────────────────────────┐
+│ 1. 访问 https://github.com/new │
+│ 2. Repository name: TAWA │
+│ 3. Private Repository（Recommended, Containsbusiness code） │
+│ 4. 不要initialization README（已havefiles） │
+│ 5. After creation, copyWarehouse URL │
+└─────────────────────────────────────────────────────────────────────┘
+
+Option B: GitLab / Gitee（国内）
+┌─────────────────────────────────────────────────────────────────────┐
+│ Step类似 GitHub │
+│ Gitee: https://gitee.com/projects/new │
+└─────────────────────────────────────────────────────────────────────┘
+
+Option C: company internal Git server
+┌─────────────────────────────────────────────────────────────────────┐
+│ 联系 IT part门getWarehouse地址 │
+└─────────────────────────────────────────────────────────────────────┘
+
+3. push code
+┌─────────────────────────────────────────────────────────────────────┐
+│ git remote add origin <你WarehouseURL> │
+│ git branch -M main │
+│ git push -u origin main │
+└─────────────────────────────────────────────────────────────────────┘
+
+4. separatebackup敏感files
+┌─────────────────────────────────────────────────────────────────────┐
+│ Copy to USB drive or encryptedarchive: │
+│ - credentials.json │
+│ - config/config.yml（ContainsPathConfiguration） │
+└─────────────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step（Newcomputer）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. 克隆Warehouse
+┌─────────────────────────────────────────────────────────────────────┐
+│ cd D:\Projects │
+│ git clone <你WarehouseURL> TAWA │
+│ cd TAWA │
+└─────────────────────────────────────────────────────────────────────┘
+
+2. restore敏感files
+┌─────────────────────────────────────────────────────────────────────┐
+│ From USB drive copy: │
+│ - credentials.json → Project Root Directory │
+│ - config.yml → config/Directory │
+└─────────────────────────────────────────────────────────────────────┘
+
+3. Continuepart署Step
+According to DEPLOYMENT_GUIDE.md CompleteEnvironmentsetting
+
+════════════════════════════════════════════════════════════════════════════════
+method 2: USB drive/portable hard drive（simplest）
+════════════════════════════════════════════════════════════════════════════════
+
+Advantages:
+✓ simplest and most direct
+✓ 离线transfer,Speed快
+✓ ContainsAllfiles
+
+缺点:
+✗ Need物理接触
+✗ Containsunnecessaryfiles（NeedManualClean）
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. original computer:Preparationfiles
+┌─────────────────────────────────────────────────────────────────────┐
+│ # PowerShell 脚本,AutomaticCleanunnecessaryfiles │
+│ │
+│ cd D:\File\AI\TAWA │
+│ │
+│ # Delete虚拟Environment（会OnNewcomputerRebuild） │
+│ Remove-Item -Recurse -Force.venv -ErrorAction SilentlyContinue │
+│ │
+│ # Delete缓exist │
+│ Get-ChildItem -Recurse -Filter "__pycache__" | Remove-Item -Recurse │
+│ Get-ChildItem -Recurse -Filter "*.pyc" | Remove-Item │
+│ │
+│ # Delete token（会OnNewcomputerRe-Generate） │
+│ Remove-Item token.json -ErrorAction SilentlyContinue │
+│ │
+│ # DeleteTemporary File │
+│ Remove-Item -Recurse temp\* -ErrorAction SilentlyContinue │
+│ Remove-Item -Recurse logs\* -ErrorAction SilentlyContinue │
+│ Remove-Item -Recurse reports\* -ErrorAction SilentlyContinue │
+└─────────────────────────────────────────────────────────────────────┘
+
+2. copy整 TAWA folderto USB drive
+
+3. Newcomputer:copyfiles
+┌─────────────────────────────────────────────────────────────────────┐
+│ From USB drive copy TAWA folderto:D:\Projects\TAWA │
+└─────────────────────────────────────────────────────────────────────┘
+
+4. Continuepart署Step
+According to DEPLOYMENT_GUIDE.md CompleteEnvironmentsetting
+
+════════════════════════════════════════════════════════════════════════════════
+method 3: compress and package
+════════════════════════════════════════════════════════════════════════════════
+
+Advantages:
+✓ files小,便于network transfer
+✓ Canencrypted保护
+
+缺点:
+✗ Need压缩/解压Time
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. original computer:打包（PowerShell）
+┌─────────────────────────────────────────────────────────────────────┐
+│ # create排除Columntable │
+│ $exclude = @( │
+│ ".venv", │
+│ "__pycache__", │
+│ "*.pyc", │
+│ "token.json", │
+│ "logs\*", │
+│ "reports\*", │
+│ "temp\*" │
+│ ) │
+│ │
+│ # Use 7-Zip 压缩（Recommended,压缩率更高） │
+│ # 下载:https://www.7-zip.org/ │
+│ 7z a -tzip TAWA_backup.zip D:\File\AI\TAWA\* -xr!.venv -xr!__pycache__ │
+│ │
+│ # OrUse Windows 内置压缩 │
+│ Compress-Archive -Path D:\File\AI\TAWA -DestinationPath TAWA_backup.zip │
+└─────────────────────────────────────────────────────────────────────┘
+
+2. encrypted（Optional, Recommended）
+┌─────────────────────────────────────────────────────────────────────┐
+│ # Use 7-Zip encrypted │
+│ 7z a -tzip -p -mhe=on TAWA_backup_encrypted.zip TAWA_backup.zip │
+│ │
+│ # 会TipsEnter密code │
+└─────────────────────────────────────────────────────────────────────┘
+
+3. transferfiles
+- Throughnetwork share
+- Throughemail（Iffiles小于 25MB）
+- Through云盘（OneDrive, Google Drive）
+
+4. Newcomputer:解压
+┌─────────────────────────────────────────────────────────────────────┐
+│ # 解压toitem标Location │
+│ Expand-Archive -Path TAWA_backup.zip -DestinationPath D:\Projects\ │
+└─────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+method 4: network share
+════════════════════════════════════════════════════════════════════════════════
+
+适用:twocomputerOnSame局域网
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. original computer:createtotal享
+┌─────────────────────────────────────────────────────────────────────┐
+│ a) 右键Click TAWA folder │
+│ b) 属性 → total享 → Advancedtotal享 │
+│ c) 勾选"total享thisfolder" │
+│ d) settingpermission:Allowsread │
+│ e) recordtotal享Path:\\COMPUTER-NAME\TAWA │
+└─────────────────────────────────────────────────────────────────────┘
+
+2. Newcomputer:访问total享
+┌─────────────────────────────────────────────────────────────────────┐
+│ # Onfiles资源管理器地址栏Enter │
+│ \\COMPUTER-NAME\TAWA │
+│ │
+│ # OrUse PowerShell │
+│ robocopy \\COMPUTER-NAME\TAWA D:\Projects\TAWA /E /XD.venv __pycache__ │
+└─────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+method 5: OneDrive / 云同step
+════════════════════════════════════════════════════════════════════════════════
+
+Advantages:
+✓ Automatic同step
+✓ Version历史
+✓ multiple设备访问
+
+缺点:
+✗ Need网络
+✗ 占用云Storeempty间
+✗ 敏感filesNeed额外保护
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. original computer:moveItemitemto OneDrive
+┌─────────────────────────────────────────────────────────────────────┐
+│ # move整Itemitem │
+│ Move-Item D:\File\AI\TAWA C:\Users\YourName\OneDrive\Projects\TAWA │
+│ │
+│ # Orcreate符Number链接（Recommended） │
+│ New-Item -ItemType SymbolicLink -Path D:\File\AI\TAWA ` │
+│ -Target C:\Users\YourName\OneDrive\Projects\TAWA │
+└─────────────────────────────────────────────────────────────────────┘
+
+2. 排除unnecessaryfiles
+┌─────────────────────────────────────────────────────────────────────┐
+│ a) 右键Click.venv folder │
+│ b) Select"始终Onthis设备上保留" → "释placeempty间" │
+│ c) forFollowingfolder重复Operations: │
+│ - __pycache__ │
+│ - logs │
+│ - reports │
+│ - temp │
+└─────────────────────────────────────────────────────────────────────┘
+
+3. Newcomputer:同step
+┌─────────────────────────────────────────────────────────────────────┐
+│ a) logged in OneDrive │
+│ b) 等待 TAWA folderAutomatic同step │
+│ c) Copy to本地工作Directory: │
+│ Copy-Item C:\Users\YourName\OneDrive\Projects\TAWA D:\Projects\TAWA -Recurse │
+└─────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+filesCleancheck清单
+════════════════════════════════════════════════════════════════════════════════
+
+transfer前,EnsureDeleteFollowingfiles（OnNewcomputer会Re-Generate）:
+
+MustDelete（节省empty间）:
+□.venv/ # 虚拟Environment（约 100-500 MB）
+□ __pycache__/ # Python 缓exist
+□ *.pyc, *.pyo # 编译After Python files
+□ logs/*.csv, logs/*.txt # 历史Log
+□ reports/*.xlsx # 历史Report
+□ temp/* # Temporary File
+□ state/*.json # runstatus（Optional保留）
+
+OptionalDelete（会Re-Generate）:
+□ token.json # Gmail 令牌（RecommendationDelete, NewcomputerRe-认证）
+
+保留（Important）:
+✓ credentials.json # Gmail OAuth credentials
+✓ config/config.yml # Configuration File
+✓ config/column_map.yml # Columnmapping
+✓ src/ # source code
+✓ scripts/ # 脚本
+✓ docs/ # document档
+✓ requirements.txt # 依赖Columntable
+✓ main.py # main程序
+
+════════════════════════════════════════════════════════════════════════════════
+敏感filesprocess
+════════════════════════════════════════════════════════════════════════════════
+
+⚠️ thisthesefilesContains敏感information, Need特殊process:
+
+credentials.json
+────────────────────────────────────────────────────────────────────────────────
+内容:Gmail OAuth 客户端密钥
+transfer:encryptedarchive Or USB drive
+不要:Throughnotencryptednetwork transfer、email发送
+
+token.json
+────────────────────────────────────────────────────────────────────────────────
+内容:Gmail 访问令牌
+Recommendation:不要transfer,OnNewcomputerRe-Generate
+
+config/config.yml
+────────────────────────────────────────────────────────────────────────────────
+内容:可能ContainsinternalPath、邮箱地址
+transfer:Cantransfer,ButtoNewcomputerAfterNeedmodifyPath
+
+════════════════════════════════════════════════════════════════════════════════
+transferAfterValidate
+════════════════════════════════════════════════════════════════════════════════
+
+OnNewcomputer上,checkFollowingfiles/DirectoryYesNo完整:
+
+□ src/ # source codeDirectory
+□ config/config.yml # Configuration File
+□ config/column_map.yml # Columnmapping
+□ scripts/ # 脚本Directory
+□ requirements.txt # 依赖files
+□ main.py # main程序
+□ credentials.json # Gmail credentials
+□ docs/ # document档Directory
+□ data/inbox/ # 数dataDirectory（empty也要have）
+□ logs/ # LogDirectory（empty也要have）
+□ reports/ # ReportDirectory（empty也要have）
+
+════════════════════════════════════════════════════════════════════════════════
+快速transfer脚本
+════════════════════════════════════════════════════════════════════════════════
+
+UseFollowing PowerShell 脚本快速打包（original computer）:
+
+# create_transfer_package.ps1
+────────────────────────────────────────────────────────────────────────────────
+$source = "D:\File\AI\TAWA"
+$destination = "D:\TAWA_Transfer"
+$exclude = @(".venv", "__pycache__", "*.pyc", "token.json", "logs", "reports", "temp")
+
+# create临时Directory
+New-Item -ItemType Directory -Path $destination -Force
+
+# copyfiles（排除unnecessary）
+robocopy $source $destination /E /XD.venv __pycache__ logs reports temp /XF token.json *.pyc
+
+# 压缩
+Compress-Archive -Path $destination -DestinationPath "D:\TAWA_Transfer.zip"
+
+# Clean临时Directory
+Remove-Item -Recurse -Force $destination
+
+Write-Host "打包Complete:D:\TAWA_Transfer.zip"
+────────────────────────────────────────────────────────────────────────────────
+
+════════════════════════════════════════════════════════════════════════════════
+Troubleshooting
+════════════════════════════════════════════════════════════════════════════════
+
+Issue:files太大,transfer慢
+解决:
+- EnsureAlready Delete.venv Directory
+- Delete logs, reports, temp infiles
+- Use 7-Zip 压缩（比 Windows 内置压缩率更高）
+
+Issue:permissionError
+解决:
+- with管理员身run PowerShell
+- checkfolderpermission
+
+Issue:network share访问by拒绝
+解决:
+- checktwocomputerOnSame网络
+- Close防火墙（临时）
+- checktotal享permissionsetting
+
+════════════════════════════════════════════════════════════════════════════════
+RecommendedsolutionSummary
+════════════════════════════════════════════════════════════════════════════════
+
+人Use:
+solution 1: USB drivetransfer（simplest）
+solution 2: OneDrive 同step（长期方便）
+
+团队协作:
+solution 1: Git Warehouse（Recommended）
+solution 2: network share + Git
+
+oneTime性transfer:
+solution 1: encryptedarchive
+solution 2: USB drive
+
+远程transfer:
+solution 1: Git Warehouse
+solution 2: OneDrive
+
+════════════════════════════════════════════════════════════════════════════════
+相关document档
+════════════════════════════════════════════════════════════════════════════════
+
+part署guide: docs/DEPLOYMENT_GUIDE.md
+deployment checklist: DEPLOYMENT_CHECKLIST.txt
+Gmail Configuration: GMAIL_OAUTH_SETUP_GUIDE.txt
+Quick Reference: GMAIL_QUICK_REFERENCE.txt
+
+════════════════════════════════════════════════════════════════════════════════
+Last Updated:2025-10-15
+════════════════════════════════════════════════════════════════════════════════
+

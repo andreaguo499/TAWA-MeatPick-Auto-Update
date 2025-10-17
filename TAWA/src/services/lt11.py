@@ -145,7 +145,9 @@ def confirm_post(to_number: str, to_item: str, warehouse: str, qty: float) -> di
 
 def confirm_with_diff(to_number: str, to_item: str, warehouse: str, picked_qty: float) -> dict:
     """
-    POSTWITHDIF: Difference confirmation for ordered > picked
+    POSTWITHDIF/TORECREATE: Difference confirmation for any quantity mismatch
+    - Used when picked < ordered (POSTWITHDIF)
+    - Used when picked > ordered (TORECREATE)
     Following VBA script: Set difference indicator, Actual Qty = picked quantity
     """
     # Check if in dry-run mode
@@ -216,8 +218,9 @@ def confirm_with_diff(to_number: str, to_item: str, warehouse: str, picked_qty: 
 
 def confirm_zero(to_number: str, to_item: str, warehouse: str) -> dict:
     """
-    TORECREATE: 0 confirmation for ordered < picked
-    Following VBA script: Set difference indicator, Actual Qty = 0
+    DEPRECATED: Previously used for TORECREATE cases
+    Now TORECREATE uses confirm_with_diff with actual picked quantity
+    This function kept for backward compatibility only
     """
     # Check if in dry-run mode
     try:

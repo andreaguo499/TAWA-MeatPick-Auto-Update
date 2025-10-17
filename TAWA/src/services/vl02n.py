@@ -708,13 +708,26 @@ def _parse_first_number(s: str) -> float:
         elif t: break
     return float("".join(t)) if t else 0.0
 
-def set_lfimg_and_handle_msg150(session, qty: float) -> tuple[float, float, str]:
+def set_lfimg_and_handle_msg150(session, qty: float, operation_code: str = None) -> tuple[float, float, str]:
     """
     Sets LIPS-LFIMG=qty and presses Enter to validate.
-    If the status bar's MessageNumber==150: parses the allowed quantity 'allow' from the text -> back-fills 'allow' -> presses Enter -> writes the difference to the K column (Picked - allow).
+    
+    New Logic for TORECREATE (Over-pick scenario):
+    - If operation_code == "TORECREATE" and qty > available inventory:
+      1. Enter a large quantity (100000) to trigger SAP inventory check
+      2. SAP will show a popup with available inventory
+      3. Parse the available inventory from the popup
+      4. Update the picked quantity with available inventory
+      5. Calculate and return difference (original_qty - available)
+    
+    For other cases:
+    - If the status bar's MessageNumber==150: parses the allowed quantity 'allow' from the text
+      -> back-fills 'allow' -> presses Enter -> writes the difference to the K column (Picked - allow).
+    
     Returns (final_qty, diff, status_text).
     """
-    print(f"[DEBUG] Setting LIPS-LFIMG to {qty}")
+    print(f"[DEBUG] Setting LIPS-LFIMG to {qty}, Operation Code: {operation_code}")
+    original_qty = qty
     
     # Switch to Picking tab
     _select_picking_tab(session)
@@ -744,6 +757,59 @@ def set_lfimg_and_handle_msg150(session, qty: float) -> tuple[float, float, str]
     if not lf:
         raise RuntimeError("LIPS-LFIMG field not found")
 
+    # Special handling for TORECREATE (over-pick) cases
+    if operation_code == "TORECREATE":
+        print(f"[DEBUG] TORECREATE detected - checking available inventory")
+        # Step 1: Enter large quantity to trigger inventory check
+        lf.text = "100000"
+        session.findById("wnd[0]").sendVKey(0)  # Enter
+        
+        # Step 2: Check for popup or status bar showing available inventory
+        import time
+        time.sleep(0.5)
+        
+        # Try to detect popup or shellcont with inventory info
+        try:
+            shellcont = session.findById("wnd[0]/shellcont", False)
+            if shellcont:
+                print(f"[DEBUG] Shellcont detected - attempting to close and read available inventory")
+                # Close the popup
+                session.findById("wnd[0]/sbar").doubleClick()
+                session.findById("wnd[0]/shellcont").close()
+                time.sleep(0.3)
+        except:
+            pass
+        
+        # Step 3: Check status bar for available inventory message
+        sbar = session.findById("wnd[0]/sbar", False)
+        mt = getattr(sbar, "MessageType", "")
+        mn = getattr(sbar, "MessageNumber", "")
+        ms = getattr(sbar, "Text", "")
+        
+        print(f"[DEBUG] Status bar after large qty: Type={mt}, Number={mn}, Text='{ms}'")
+        
+        # Parse available inventory from the message
+        # Example message: "Only 7,184.200 available" or similar
+        available_qty = _parse_first_number(ms) if ms else original_qty
+        
+        if available_qty > 0 and available_qty < original_qty:
+            print(f"[DEBUG] Available inventory: {available_qty}, Original picked: {original_qty}")
+            # Step 4: Update with available inventory
+            lf.text = str(available_qty)
+            session.findById("wnd[0]").sendVKey(0)  # Enter
+            
+            # Step 5: Calculate difference
+            diff = original_qty - available_qty
+            print(f"[DEBUG] Difference (Picked - Available): {diff}")
+            
+            return available_qty, diff, f"Over-pick adjusted: {available_qty} available, diff={diff}"
+        else:
+            # No inventory limit triggered, use original quantity
+            lf.text = str(original_qty)
+            session.findById("wnd[0]").sendVKey(0)  # Enter
+            return original_qty, 0.0, "Over-pick processed"
+    
+    # Normal processing for POST and POSTWITHDIF
     # Set quantity and press Enter
     lf.text = str(qty)
     session.findById("wnd[0]").sendVKey(0)  # Enter
@@ -801,7 +867,7 @@ def save_vl02n(session):
             except: pass
 
 # Main function for VL02N workflow
-def update_delivery_quantity(session, vbeln: str, article: Optional[str], posnr: str, qty: float, item_number: Optional[str] = None) -> dict:
+def update_delivery_quantity(session, vbeln: str, article: Optional[str], posnr: str, qty: float, item_number: Optional[str] = None, operation_code: Optional[str] = None) -> dict:
     """
     VL02N Main Workflow: Open DN -> Go to Item Overview -> Locate Item -> Modify LIPS-LFIMG -> Handle Msg150
     
@@ -810,6 +876,11 @@ def update_delivery_quantity(session, vbeln: str, article: Optional[str], posnr:
     2. Positioning order: Ctrl+F search -> POSNR popup -> Article column -> POSNR column.
     3. Inside the positioning/quantity change functions, do not check the tcode or send /nVL02N again.
     
+    New: Operation Code Support:
+    - POST: Normal confirmation (Picked = Ordered)
+    - POSTWITHDIF: Short pick confirmation (Picked < Ordered)
+    - TORECREATE: Over pick confirmation (Picked > Ordered) - triggers inventory availability check
+    
     Args:
         session: SAP session
         vbeln: Delivery number
@@ -817,12 +888,13 @@ def update_delivery_quantity(session, vbeln: str, article: Optional[str], posnr:
         posnr: Position number (can be in 10/20/30 or 000010 format)
         qty: Quantity to set
         item_number: Item number from Excel (for Ctrl+F search)
+        operation_code: Operation code (POST/POSTWITHDIF/TORECREATE)
         
     Returns:
-        dict: Result with success status, final quantity, and message
+        dict: Result with success status, final quantity, difference, and message
     """
     try:
-        print(f"[DEBUG] Starting VL02N workflow: vbeln={vbeln}, article={article}, posnr={posnr}, qty={qty}")
+        print(f"[DEBUG] Starting VL02N workflow: vbeln={vbeln}, article={article}, posnr={posnr}, qty={qty}, operation={operation_code}")
         
         # Step 1: Open VL02N and load DN (Key: force wait until transaction=VL02N)
         open_vl02n_and_load_dn(session, vbeln)
@@ -835,8 +907,8 @@ def update_delivery_quantity(session, vbeln: str, article: Optional[str], posnr:
         method = locate_item(session, article, search_target)
         print(f"[DEBUG] Item located using method: {method}")
         
-        # Step 3: Modify LIPS-LFIMG and handle Message 150
-        final_qty, diff, status_text = set_lfimg_and_handle_msg150(session, qty)
+        # Step 3: Modify LIPS-LFIMG and handle Message 150 (with operation code support)
+        final_qty, diff, status_text = set_lfimg_and_handle_msg150(session, qty, operation_code)
         print(f"[DEBUG] Quantity updated: final_qty={final_qty}, diff={diff}, status='{status_text}'")
         
         # Step 4: Save

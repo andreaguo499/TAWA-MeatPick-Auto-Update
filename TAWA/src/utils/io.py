@@ -8,11 +8,19 @@ def load_yaml(p: str) -> dict:
 
 def read_input_df(cfg: dict, colmap: dict) -> pd.DataFrame:
     path = Path(cfg["excel"]["input_path"])
-    if path.suffix.lower() in [".xlsm", ".xls"]:
-        engine = None  # Let Excel/Windows handle it, locally available openpyxl/xlwings as needed
+    
+    # Read CSV or Excel based on file extension
+    if path.suffix.lower() == ".csv":
+        df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    elif path.suffix.lower() in [".xlsm", ".xls", ".xlsx"]:
+        if path.suffix.lower() in [".xlsm", ".xls"]:
+            engine = None  # Let Excel/Windows handle it
+        else:
+            engine = "openpyxl"
+        df = pd.read_excel(path, engine=engine)
     else:
-        engine = "openpyxl"
-    df = pd.read_excel(path, engine=engine)
+        raise ValueError(f"Unsupported file format: {path.suffix}")
+    
     # Only keep columns declared in mapping
     need = [v for v in colmap["columns"].values() if v in df.columns]
     return df[need].copy()
