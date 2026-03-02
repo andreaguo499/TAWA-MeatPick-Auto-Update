@@ -59,6 +59,11 @@ class PathConfig:
         """Excel文件输出目录"""
         return self.reports_dir / "excel_output"
     
+    @property
+    def models_dir(self) -> Path:
+        """模型文件目录"""
+        return self.base_dir / "models"
+    
     def get_pdf_path(self, pdf_filename: str) -> Path:
         """获取PDF文件完整路径"""
         return self.processed_pdfs_dir / pdf_filename
@@ -88,6 +93,7 @@ class PathConfig:
             self.input_pdfs_dir,
             self.processed_pdfs_dir,
             self.gemini_output_dir,
+            self.models_dir,
             self.reports_dir,
             self.daily_reports_dir,
             self.excel_output_dir

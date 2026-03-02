@@ -28,7 +28,14 @@ from pathlib import Path
 import statistics
 if not IS_MAC:
     from tensorflow.keras.models import load_model
-    model = load_model("digit_model.h5", compile=False)
+    from config.paths import PathConfig
+    
+    # Initialize path configuration
+    path_config = PathConfig()
+    
+    # Load model using proper path configuration
+    model_path = path_config.models_dir / "digit_model.h5"
+    model = load_model(str(model_path), compile=False)
 #from form_recognizer2 import BracketColumnEraser
 import task_creator
 # Database and model imports
