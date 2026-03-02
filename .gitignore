@@ -1,8 +1,11 @@
-# Virtual Environments
-TAWAenv/
+# Python Virtual Environments
+.venv/
 venv/
 env/
 ENV/
+TAWAenv/
+.env/
+virtualenv/
 Lib/
 Scripts/
 Include/
@@ -11,16 +14,67 @@ docs/Lib/
 docs/Scripts/
 docs/Include/
 
-# Python
+# Python Cache and Bytecode
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
+*.so
 .Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
-# IDEs
+# Environment Variables
+.env
+.env.local
+.env.production
+.env.development
+
+# IDEs and Editors
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
 
-# Project specific
-data/inbox/
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Operating System Files
+*.log
+*.tmp
+*.temp
+
+# Project-specific data directories
+input_pdfs/*.pdf
+input_pdfs/processed/
+gemini_output/*/
+reports/*.xlsx
+reports/*.json
+
+# Temporary files
+temp/
+tmp/
+*.bak
+*.backup
+*_backup.*
